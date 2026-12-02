@@ -1,9 +1,16 @@
-// PROTOTYPE: fictional performance numbers for the Banners list's Performance column and the Performance drawer.
+// PROTOTYPE: fictional performance numbers for the Banners list: each banner's Performance columns and the summary of
+// every banner above the list.
 // Made up per banner from a small profile and only counted on days the banner could really have shown: not a draft,
 // used in at least one campaign, inside its schedule, enabled (a disabled banner stopped on its last update) and
 // created by then. So a scheduled, draft or unused banner has nothing, and a banner that started six days ago has
 // six days of numbers and no previous period to compare with. The same banner and day always give the same numbers.
-import { Banner, BannerStats, BannerStatsDay, BannerStatsDetail, BannerStatsPeriod, BannerStatsTotals } from '@/models/Banner';
+import { Banner, BannerCampaignStats, BannerPlacement, BannerStats, BannerStatsDay, BannerStatsPeriod, BannerStatsSummary, BannerStatsTotals } from '@/models/Banner';
+
+// One banner's numbers split across its campaigns and between desktop and phones (summed into the summary).
+type BannerStatsDetail = BannerStats & {
+    campaigns: Array<BannerCampaignStats>;
+    devices: { desktop: BannerStatsTotals; mobile: BannerStatsTotals };
+};
 
 type Profile = {
     // Impressions on an average day.
@@ -132,14 +139,15 @@ const toStats = (banner: Banner, raw: Raw): BannerStats => ({
     ...round(raw.total),
     daily: raw.days.map((day): BannerStatsDay => ({ ...round(day), date: day.date })),
     previous: round(raw.previous),
+    daysLive: raw.days.filter((day) => day.impressions > 0).length,
 });
 
 // The list: every banner, totals and daily numbers.
 export const bannerStats = (banners: Array<Banner>, period: BannerStatsPeriod): Array<BannerStats> =>
     banners.map((banner) => toStats(banner, rawStats(banner, period)));
 
-// The drawer: one banner, plus how its numbers split across its campaigns and between desktop and phones.
-export const bannerStatsDetail = (banner: Banner, period: BannerStatsPeriod): BannerStatsDetail => {
+// One banner, plus how its numbers split across its campaigns and between desktop and phones.
+const bannerStatsDetail = (banner: Banner, period: BannerStatsPeriod): BannerStatsDetail => {
     const raw = rawStats(banner, period);
     const stats = toStats(banner, raw);
     // Each campaign's share is fixed per banner and campaign; the busiest campaign comes first.
@@ -169,5 +177,37 @@ export const bannerStatsDetail = (banner: Banner, period: BannerStatsPeriod): Ba
             desktop: round(scale(raw.total, { impressions: 1 - mobileShare, clicks: 1 - mobileClickShare })),
             mobile: round(scale(raw.total, { impressions: mobileShare, clicks: mobileClickShare })),
         },
+    };
+};
+
+// Every banner together: totals and days summed, then by placement (from each banner's campaigns), desktop / phones
+// and campaign (a campaign that shows several banners adds them up). Busiest campaign first.
+export const bannerStatsSummary = (banners: Array<Banner>, period: BannerStatsPeriod): BannerStatsSummary => {
+    const details = banners.map((banner) => bannerStatsDetail(banner, period));
+    const sum = (list: Array<BannerStatsTotals>) => list.reduce<BannerStatsTotals>(add, ZERO);
+    const daily = (details[0]?.daily ?? []).map((day, i): BannerStatsDay => ({
+        ...sum(details.map((detail) => detail.daily[i])),
+        date: day.date,
+    }));
+    const placements = new Map<BannerPlacement, BannerStatsTotals>();
+    const campaigns = new Map<number, BannerCampaignStats>();
+    details.forEach((detail) => detail.campaigns.forEach((campaign) => {
+        placements.set(campaign.placement, add(placements.get(campaign.placement) ?? ZERO, campaign));
+        const seen = campaigns.get(campaign.campaignId);
+        campaigns.set(campaign.campaignId, seen ? { ...seen, ...add(seen, campaign) } : campaign);
+    }));
+    return {
+        ...sum(details),
+        daily,
+        previous: sum(details.map((detail) => detail.previous)),
+        placements: [...placements.entries()]
+            .filter(([, totals]) => totals.impressions > 0)
+            .map(([placement, totals]) => ({ placement, ...totals })),
+        devices: {
+            desktop: sum(details.map((detail) => detail.devices.desktop)),
+            mobile: sum(details.map((detail) => detail.devices.mobile)),
+        },
+        campaigns: [...campaigns.values()].filter((campaign) => campaign.impressions > 0).sort((a, b) => b.clicks - a.clicks),
+        shownWithoutMobile: banners.filter((banner, i) => details[i].impressions > 0 && !banner.mobile).length,
     };
 };

@@ -102,3 +102,49 @@ Rejected the same day:
 | Two column groups, Details left and Performance right (Impressions, Clicks, CTR, Revenue, Orders, Conv. Rate, Trend), scrolling sideways with Enabled / Status / Banner pinned | Numbers sat off-screen on a laptop; the reviewer said it didn't look good |
 | The same two groups squeezed to fit without scrolling (Schedule and Last Updated off by default, tighter cell padding) | Still crowded; the reviewer didn't like the split-table idea at all |
 | A Columns button (popover of checkboxes, Reset to default, remembered per browser) | Not wanted: the reviewer asked for it to be removed once the list had a single Performance column |
+
+**Performance, round 2 (2026-12-02, open).** The reviewer still wasn't happy with the one-metric column: you see one
+number at a time, most rows show "—" and the tiny sparkline and "New" / "+2%" add noise, and the detail is hidden in a
+drawer with nothing saying the cell opens it. Two directions are built side by side, picked in the Prototype panel
+(**Banner performance layout**), on the same data:
+
+- **A. All metrics in one cell** (default). The Performance column (280px) shows two lines: "36,008 impressions ·
+  1,076 clicks" and "3.0% CTR · $4,197 revenue", numbers in the darker text. No sparkline, no change. A chevron at the
+  right says the cell opens the Performance drawer. A banner with no numbers says why instead of "—": Draft, not live /
+  Not in any campaign / Turned off / Starts Dec 10 / Didn't show in this period. Sorts by impressions.
+- **B. Manage / Performance tabs** (the console's tabs, as on Data Sync). **Manage** is the list with no numbers and no
+  period dropdown. **Performance** shows Banner (name, then "Active · 3 campaigns"; no thumbnail so names fit), then
+  Impressions, Clicks, CTR, Revenue, Orders, Conv. Rate (right-aligned, each sortable, widths fitted to label + sort
+  arrow) and Trend (impressions sparkline + change). It starts sorted by impressions. Banners with no numbers are hidden,
+  with a line above the table: "Showing 4 banners that ran in this period. 5 didn't show. Show them". The banner name
+  opens the Performance drawer. Search and status carry over between tabs.
+- The earlier one-metric switcher is kept in the picker for comparison.
+
+Both fit 1280px with no sideways scroll. The Performance drawer is unchanged.
+
+**Performance, round 3 (2026-12-03, chosen).** The reviewer pointed at a reference prototype and asked for the same
+layout and behaviour, in the console's own style. Rounds 1 and 2 (the switcher, A, B) and the Performance drawer are
+removed.
+
+- **Performance summary card** above the toolbar: "Performance", a hint, and the labelled period dropdown (with its
+  dates). Four tiles, Impressions, Clicks, CTR, Revenue, for every banner together: value, change from the previous
+  period (▲ / ▼ and the size, "No change", "New") and a line per day. Selecting a tile switches the table to
+  Performance and sorts it by that number, highest first; the tile the table is sorted by is tinted. "Show placements,
+  devices and campaigns" opens three breakdowns: CTR by placement (bars against the best one), desktop and mobile
+  (clicks split, each side's clicks and CTR, share of impressions from phones, banners shown without a mobile
+  version), top 5 campaigns by clicks. Open / closed is remembered per browser. Loading skeletons, a failed state with
+  Try again, and a "nothing showed in this period" state.
+- **Setup / Performance toggle** in the toolbar (a console button group, the chosen one filled), with "9 banners" at
+  the right. It opens on Performance; each browser remembers the last choice.
+  - **Setup:** Enabled, Status, Banner, Schedule, Used In, **Last Updated** (back: no numbers here, so it fits),
+    Options.
+  - **Performance:** Banner, Status (with "Live 7 of 30 days" when it showed for part of the period), Clicks per day
+    (a small line), Impressions, Clicks, CTR, Revenue (right-aligned, each with its change under it, sortable), Options.
+    A banner with no numbers says why across the number columns ("Starts Dec 10, 2026. No data yet", "Not in any
+    campaign, so shoppers don't see it", "Turned off…", "Draft…"). A totals row ("Total, 9 banners") sums the banners
+    in the table.
+- No per-banner drawer: the row menu is back to Edit, Preview, Duplicate, Delete.
+
+What was not taken from the reference: its look (fonts, colours, segmented period buttons, dot status, pencil edit
+button). The console's chips, buttons, labelled dropdown and ⋯ menu stay. Its "Views" / "Click rate" names stay
+Impressions / CTR, as everywhere else in the console. Placements stay out of the list (decided Dec 1).

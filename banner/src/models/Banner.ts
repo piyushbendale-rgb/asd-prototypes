@@ -68,15 +68,15 @@ export enum BannerStatus {
     DRAFT = 'draft',
 }
 
-// Banner performance: the list's Performance column and the banner's Performance drawer, over the chosen period
-// (days, ending today).
+// Banner performance: the Performance summary above the list and the list's Performance columns, over the chosen
+// period (days, ending today).
 export type BannerStatsPeriod = 7 | 30 | 90;
 
 export const BANNER_STATS_PERIODS: Array<BannerStatsPeriod> = [7, 30, 90];
 
 export const DEFAULT_BANNER_STATS_PERIOD: BannerStatsPeriod = 30;
 
-// What the list's Performance column shows (its header dropdown) and the drawer's chart plots.
+// The four headline numbers (the summary's tiles, which also sort the table).
 export type BannerStatsMetric = 'impressions' | 'clicks' | 'ctr' | 'revenue';
 
 export const BANNER_STATS_METRICS: Array<BannerStatsMetric> = ['impressions', 'clicks', 'ctr', 'revenue'];
@@ -100,6 +100,8 @@ export type BannerStats = BannerStatsTotals & {
     daily: Array<BannerStatsDay>;
     // The same length of time just before the period. All zero: nothing to compare with.
     previous: BannerStatsTotals;
+    // Days in the period the banner was showing (fewer than the period: it started, ended or was turned off).
+    daysLive: number;
 };
 
 export type BannerCampaignStats = BannerStatsTotals & {
@@ -108,8 +110,19 @@ export type BannerCampaignStats = BannerStatsTotals & {
     placement: BannerPlacement;
 };
 
-// The drawer's extra breakdowns.
-export type BannerStatsDetail = BannerStats & {
-    campaigns: Array<BannerCampaignStats>;
+export type BannerPlacementStats = BannerStatsTotals & {
+    placement: BannerPlacement;
+};
+
+// Every banner together, for the summary above the list: totals and days (as one banner's), then where the numbers
+// came from (placements, desktop / phones, campaigns).
+export type BannerStatsSummary = BannerStatsTotals & {
+    daily: Array<BannerStatsDay>;
+    previous: BannerStatsTotals;
+    placements: Array<BannerPlacementStats>;
     devices: { desktop: BannerStatsTotals; mobile: BannerStatsTotals };
+    // Busiest first.
+    campaigns: Array<BannerCampaignStats>;
+    // Banners shown in the period that have no mobile version of their own.
+    shownWithoutMobile: number;
 };

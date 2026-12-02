@@ -36,14 +36,6 @@ export const StatusFilterBox = styled(Box)({
     },
 });
 
-// The period dropdown and the Columns button sit at the right end of the toolbar.
-export const ToolbarEnd = styled(Box)({
-    gap: '16px',
-    display: 'flex',
-    marginLeft: 'auto',
-    alignItems: 'center',
-});
-
 // Labelled "Performance period" on the border. The gap in the border is sized from the select's 14px text, the label
 // from the 16px label text, so the gap is set to the label's shrunk size (12px) or the border runs through its end.
 export const PeriodFilterBox = styled(Box)({

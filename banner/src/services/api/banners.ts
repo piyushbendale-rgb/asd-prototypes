@@ -1,7 +1,7 @@
 // PROTOTYPE: new service for the banner library. Same shape as services/api/campaigns.ts.
 import { get, post, put, del } from '@/services/api/http';
 import { AxiosResponse } from '@/services/api/http/types';
-import { Banner, BannerStats, BannerStatsDetail, BannerStatsPeriod, SaveBanner } from '@/models/Banner';
+import { Banner, BannerStats, BannerStatsPeriod, BannerStatsSummary, SaveBanner } from '@/models/Banner';
 
 const baseUrl = (siteId: string) => `${process.env.NEXT_PUBLIC_CORE_API_V1}v1/core/sites/${siteId}/banners`;
 
@@ -41,20 +41,11 @@ export const remove = async (siteId: string, bannerId: number): Promise<AxiosRes
     }
 };
 
-// Impressions, clicks, orders and revenue per banner over the last `period` days (the list's Performance columns).
-export const getStats = async (siteId: string, period: BannerStatsPeriod): Promise<AxiosResponse<{ period: BannerStatsPeriod; stats: Array<BannerStats> }>> => {
+// Impressions, clicks, orders and revenue over the last `period` days: per banner (the list's Performance columns)
+// and for all banners together (the Performance summary above the list).
+export const getStats = async (siteId: string, period: BannerStatsPeriod): Promise<AxiosResponse<{ period: BannerStatsPeriod; stats: Array<BannerStats>; summary: BannerStatsSummary }>> => {
     try {
         const response = await get(`${baseUrl(siteId)}/stats`, { period });
-        return response;
-    } catch (error) {
-        throw error;
-    }
-};
-
-// One banner's numbers with its by-campaign and by-device breakdowns (the Performance drawer).
-export const getStatsDetail = async (siteId: string, bannerId: number, period: BannerStatsPeriod): Promise<AxiosResponse<BannerStatsDetail>> => {
-    try {
-        const response = await get(`${baseUrl(siteId)}/${bannerId}/stats`, { period });
         return response;
     } catch (error) {
         throw error;

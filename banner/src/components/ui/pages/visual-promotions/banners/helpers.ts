@@ -44,7 +44,7 @@ export const matchesQuery = (banner: Banner, query: string) => {
 // Last Updated: "29 Nov, 2026 19:30" (three-letter month, 24-hour).
 export const formatUpdated = (date: string) => dayjs(date).local().format('DD MMM, YYYY HH:mm');
 
-// ---- Performance columns ---------------------------------------------------------------------------------------
+// ---- Performance numbers -----------------------------------------------------------------------------------------
 
 const countFormat = new Intl.NumberFormat('en-US');
 // Whole dollars: the list compares banners, cents add nothing.
@@ -80,6 +80,23 @@ export const formatMetric = (totals: BannerStatsTotals, metric: BannerStatsMetri
     if (metric === 'revenue') return formatCurrency(totals.revenue);
     return formatCount(totals[metric]);
 };
+
+// Why a banner has no numbers for the period, most specific first, written across its empty number columns.
+export const noStatsReason = (banner: Banner, translations: Partial<Translations>) => {
+    const t = translations.banners!;
+    const status = getBannerStatus(banner);
+    if (status === BannerStatus.DRAFT) return t.listNoStatsDraft;
+    if (banner.campaigns.length === 0) return t.listNoStatsNotUsed;
+    if (status === BannerStatus.OFF) return t.listNoStatsOff;
+    if (status === BannerStatus.SCHEDULED && banner.startAt) {
+        return t.listNoStatsStarts.replace('__date__', dayjs(banner.startAt).local().format('MMM D, YYYY'));
+    }
+    return t.listNoStatsPeriod;
+};
+
+// One metric per day, oldest first, for a sparkline (CTR per day is that day's clicks ÷ impressions).
+export const dailySeries = (daily: Array<BannerStatsTotals>, metric: BannerStatsMetric) =>
+    daily.map((day) => (metric === 'ctr' ? (day.impressions ? day.clicks / day.impressions : 0) : day[metric]));
 
 // The change in one metric from the previous period. For CTR it's the change in the rate itself (3.0% → 3.3% is +10%).
 export const metricChange = (current: BannerStatsTotals, previous: BannerStatsTotals, metric: BannerStatsMetric) => {

@@ -3,7 +3,7 @@
 import { MAX_BANNERS } from '@/store/banners/slice';
 import { Asset, SaveAsset } from '@/models/Asset';
 import { Banner, BANNER_STATS_PERIODS, BannerStatsPeriod, DEFAULT_BANNER_STATS_PERIOD, SaveBanner } from '@/models/Banner';
-import { bannerStats, bannerStatsDetail } from '@/prototype/fixtures/banner-stats';
+import { bannerStats, bannerStatsSummary } from '@/prototype/fixtures/banner-stats';
 import { AxiosResponse, Data, Params } from '@/services/api/http/types';
 import { getFlattenedTranslations } from '@/utils/translation/getFlattenedTranslations';
 import * as fx from '@/prototype/fixtures';
@@ -122,20 +122,14 @@ const routes: Array<{ method: Method; pattern: RegExp; handler: Handler }> = [
     },
     // Banner library
     { method: 'GET', pattern: /v1\/core\/sites\/[^/]+\/banners$/, handler: bannerRoute(() => ({ banners: bannerList() })) },
-    // Performance for the list's Performance column: every banner in the list, over the last 7 / 30 / 90 days.
+    // Performance for the Banners list over the last 7 / 30 / 90 days: every banner's numbers (the Performance columns)
+    // and all of them together (the summary above the list).
     {
         method: 'GET', pattern: /v1\/core\/sites\/[^/]+\/banners\/stats$/,
         handler: bannerRoute((_m, params) => {
             const period = statsPeriod(params);
-            return { period, stats: bannerStats(bannerList(), period) };
-        })
-    },
-    // One banner's Performance drawer: the same numbers plus by campaign and by device.
-    {
-        method: 'GET', pattern: /v1\/core\/sites\/[^/]+\/banners\/(\d+)\/stats$/,
-        handler: bannerRoute((m, params) => {
-            const banner = bannerList().find((b) => b.id === Number(m[1]));
-            return banner ? bannerStatsDetail(banner, statsPeriod(params)) : NOT_FOUND;
+            const banners = bannerList();
+            return { period, stats: bannerStats(banners, period), summary: bannerStatsSummary(banners, period) };
         })
     },
     {

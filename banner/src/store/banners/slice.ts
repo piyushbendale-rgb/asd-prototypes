@@ -1,5 +1,5 @@
 // PROTOTYPE: new slice for the banner library, modelled on store/badges/slice.ts.
-import { Banner, BannerStats, BannerStatsDetail, BannerStatsPeriod, DEFAULT_BANNER_STATS_PERIOD } from '@/models/Banner';
+import { Banner, BannerStats, BannerStatsPeriod, BannerStatsSummary, DEFAULT_BANNER_STATS_PERIOD } from '@/models/Banner';
 import TableState from '@/models/TableState';
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
@@ -31,11 +31,8 @@ type BannersState = {
     stats: Record<number, BannerStats> | null;
     statsPeriod: BannerStatsPeriod;
     statsLoading: boolean;
-    // The Performance drawer: which banner it's open for (null = closed) and its numbers (null while loading, or
-    // after a failed request).
-    performanceBannerId: number | null;
-    performanceDetail: BannerStatsDetail | null;
-    performanceLoading: boolean;
+    // Every banner together for the same period, for the Performance summary above the list (null as stats).
+    statsSummary: BannerStatsSummary | null;
 };
 
 const initialState: BannersState = {
@@ -58,9 +55,7 @@ const initialState: BannersState = {
     stats: null,
     statsPeriod: DEFAULT_BANNER_STATS_PERIOD,
     statsLoading: true,
-    performanceBannerId: null,
-    performanceDetail: null,
-    performanceLoading: false,
+    statsSummary: null,
 };
 
 const bannersSlice = createSlice({
@@ -98,17 +93,9 @@ const bannersSlice = createSlice({
             ...state,
             statsLoading: action.payload
         }),
-        setPerformanceBannerId: (state: BannersState, action: PayloadAction<number | null>) => ({
+        setStatsSummary: (state: BannersState, action: PayloadAction<BannerStatsSummary | null>) => ({
             ...state,
-            performanceBannerId: action.payload
-        }),
-        setPerformanceDetail: (state: BannersState, action: PayloadAction<BannerStatsDetail | null>) => ({
-            ...state,
-            performanceDetail: action.payload
-        }),
-        setPerformanceLoading: (state: BannersState, action: PayloadAction<boolean>) => ({
-            ...state,
-            performanceLoading: action.payload
+            statsSummary: action.payload
         }),
         setFormState: (state, action: PayloadAction<FormAction>) => {
             switch (action.payload.type) {
@@ -147,9 +134,7 @@ export const {
     setStats,
     setStatsPeriod,
     setStatsLoading,
-    setPerformanceBannerId,
-    setPerformanceDetail,
-    setPerformanceLoading,
+    setStatsSummary,
 } = bannersSlice.actions;
 
 export default bannersSlice;

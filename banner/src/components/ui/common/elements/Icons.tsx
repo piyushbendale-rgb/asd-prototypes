@@ -1,4 +1,4 @@
-// PROTOTYPE: modified from management-console@01ecf895d — adds ViewDayOutlined (Banners nav leaf), SmartphoneOutlined (banner mobile version) DesktopWindowsOutlined (banner preview device switch) and PermMediaOutlined (Assets nav leaf).
+// PROTOTYPE: modified from management-console@01ecf895d — adds ViewDayOutlined (Banners nav leaf), SmartphoneOutlined (banner mobile version) DesktopWindowsOutlined (banner preview device switch) PermMediaOutlined (Assets nav leaf) and ShowChart (Banners list Performance view button).
 import Add from '@mui/icons-material/Add';
 import Done from '@mui/icons-material/Done';
 import East from '@mui/icons-material/East';
@@ -195,6 +195,7 @@ import AutoModeOutlined from '@mui/icons-material/AutoModeOutlined';
 import LanguageOutlined from '@mui/icons-material/LanguageOutlined';
 import PageviewOutlined from '@mui/icons-material/PageviewOutlined';
 import SettingsOutlined from '@mui/icons-material/SettingsOutlined';
+import ShowChart from '@mui/icons-material/ShowChart';
 import AutoGraphOutlined from '@mui/icons-material/AutoGraphOutlined';
 import FilterAltOutlined from '@mui/icons-material/FilterAltOutlined';
 import FormatAlignCenter from '@mui/icons-material/FormatAlignCenter';
@@ -530,6 +531,7 @@ const muiIcons = {
     Settings,
     SettingsInputAntenna,
     SettingsOutlined,
+    ShowChart,
     Share,
     ShoppingBagOutlined,
     ShoppingCart,
