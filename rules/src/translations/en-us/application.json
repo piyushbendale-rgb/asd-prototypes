@@ -1,0 +1,113 @@
+{
+  "label": {
+    "productTip": "Product Tip",
+    "downloadToolTipText": "Download"
+  },
+  "snackbar": {
+    "actionButtonDismiss": "Dismiss",
+    "actionButtonRefresh": "Refresh"
+  },
+  "link": {
+    "learnMoreLabel": "Learn More"
+  },
+  "button": {
+    "refreshLabel": "Refresh",
+    "seeMoreLabel": "See More"
+  },
+  "errorFramework": {
+    "prefixErrorText": "Error",
+    "errorDialogTitle": "Errors Detected",
+    "responseDialogDismissButtonLabel": "Dismiss"
+  },
+  "error": {
+    "network": "Connection issue. Please check your internet connection and try again.",
+    "400": "We couldn’t process your request. Please verify your data and try again.",
+    "401": "We couldn’t verify your session. Please sign in again.",
+    "403": "You don’t have permission to this feature. Contact your administrator for assistance.",
+    "404": "We couldn’t find what you’re looking for. It may have been moved or no longer exists.",
+    "405": "Action is not allowed",
+    "500": "Our servers ran into an issue. Please try again in a few minutes. If the problem continues, contact support.",
+    "503": "Our system is temporarily unavailable. Please try again in a few minutes.",
+    "multipleErrors": "Errors Detected",
+    "genericError": "Something went wrong. Please try again in a few minutes."
+  },
+  "searchPreview": {
+    "searchIndexNotFound": "Site data is not synced."
+  },
+  "success": {
+    "genericMessage": "Operation completed successfully."
+  },
+  "validations": {
+    "required": "The field is required.",
+    "invalidField": "Invalid field.",
+    "invalidValue": "This value isn't valid. Please correct it and try again.",
+    "minFieldError": "At least one field is required.",
+    "noQuotationMarks": "Do not use quotation marks around words.",
+    "somethingWentWrong": "An error occurred. Please wait a few minutes and try again.",
+    "quotationInvalidMarks": "Invalid field",
+    "fileFormat": "Unsupported file format. Please upload a supported type.",
+    "invalidEmail": "Enter a valid email address.",
+    "numberOnly": "Numbers only are allowed",
+    "positiveNumberOnly": "Value must be greater than 0",
+    "passwordsDoNotMatch": "Passwords must match.",
+    "emptyFile": "The file is empty. Please upload a valid file.",
+    "fileSize": "The file is too large. Please upload a smaller file.",
+    "noFileSelected": "No file selected. Please choose a file to upload.",
+    "minLength": "Enter at least one character.",
+    "minPasswordLength": "Password must be at least 8 characters.",
+    "validCluster": "Select at least one cluster.",
+    "maxLength": "Do not exceed more than __length__ characters.",
+    "eachTermMaxLength": "Do not exceed more than __length__ characters for each term.",
+    "noSpecialCharacters": "Do not use special characters; only letters and numbers are allowed.",
+    "noCharactersOnlyNumber": "Do not use letters or special characters; only numbers are allowed.",
+    "minTwoPair": "Enter at least one comma-separated pair of values.",
+    "noTrailingCommas": "Add another term or remove the extra comma.",
+    "noCommas": "Comma-separated terms are not supported.",
+    "noRecordsFound": "No records were found in the CSV file.",
+    "noOptionSelected": "Select an option.",
+    "noTrailingSpace": "Remove any trailing spaces.",
+    "noLeadingTrailingSpace": "Remove any leading or trailing spaces.",
+    "noSpace": "Spaces are not allowed.",
+    "selectABannerPlacement": "Select a banner placement.",
+    "inlineBannerPosition": "Position must be greater than zero",
+    "inlineBannerPositionAlreadyExist": "Position Already Exist",
+    "pinPositionAlreadyExist": "Pin Product Already Exist",
+    "slotsPositionNotAllowed": "This position is not allowed or exist in the current slots configuration.",
+    "endDateMustBeLater": "The end date must be later than the start date.",
+    "startDateMustBeBefore": "The start date must be earlier than the end date.",
+    "endDateMustBeInTheFuture": "Enter an end date in the future.",
+    "invalidDate": "Enter a valid date.",
+    "invalidData": "The CSV file contains invalid data. Please check the format and try again.",
+    "greaterThanZero": "Value must be greater than zero.",
+    "zeroOrHigher": "Value must be zero or higher.",
+    "lesserThanValue": "Value must be __value__ or lower",
+    "invalidJsonFormat": "Invalid JSON format.",
+    "invalidPlaceholderFormat": "Include at least one placeholder in the text (e.g., %example%).",
+    "pinPositionGreaterThan": "Position must be greater than __value__",
+    "pinPositionLesserThan": "Position must be less than __value__",
+    "invalidURL": "Please enter a valid URL"
+  },
+  "comingSoon": {
+    "comingSoonContentTitle": "Coming Soon",
+    "comingSoonContentSubtitle": "Stay tuned with us",
+    "comignSoonContentButtonText": "Close"
+  },
+  "redirect": {
+    "pageTitle": "Redirect",
+    "pageDescription": "Redirect",
+    "redirectContentTitle": "Redirecting...",
+    "redirectContentSubtitle": "This feature/page is deprecated. Redirecting you shortly..."
+  },
+  "dataTable": {
+    "sortByColumnAsc": "Sort by {column} ascending",
+    "sortByColumnDesc": "Sort by {column} descending",
+    "sortedByColumnAsc": "Sorted by {column} ascending",
+    "sortedByColumnDesc": "Sorted by {column} descending",
+    "clearSearch": "Clear Search",
+    "goToNextPage": "Next Page",
+    "goToPreviousPage": "Previous Page",
+    "move": "Move",
+    "filteringByColumn": "Filtering by {column}: {filterValue}",
+    "toggleSelectAll": "Select All"
+  }
+}

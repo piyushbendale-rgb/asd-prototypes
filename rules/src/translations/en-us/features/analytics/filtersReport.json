@@ -1,0 +1,10 @@
+{
+    "pageTitle": "Filters | Athos Console",
+    "pageDescription": "Filters | Athos Console", 
+    "pageHeader": "Filters",
+    "pageSubHeader": "Identify your most used filters and refine them to better support shopper decision-making.",
+    "athosReportsToggleButtonLabel": "Switch to Athos Reports",
+    "legacyReportsToggleButtonLabel": "Switch to Legacy Reports",
+    "athosReportsGeneralLabel": "Return to the Athos Commerce report to see your current and latest analytics data.",
+    "legacyReportsGeneralLabel": "Switch to the Legacy report to view your past analytics from before upgrading to Athos Commerce."
+}

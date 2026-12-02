@@ -1,0 +1,13 @@
+{
+    "implementationSectionTitle": "Implementation",
+    "implementationSectionSubTitle": "Specify the implementation type for the site.",
+    "implementationFormLabelText": "Implementation Type",
+    "implementationEditFormSnackbarSuccessLabel": "Implementation type successfully updated.",
+    "discardChangesDialogConfirmationText": "Are you sure you want to discard this Implementation? The Implementation changes will be discarded, and this action cannot be undone.",
+    "discardChangesDialogTitle": "Discard Implementation",
+    "discardChangesDialogAgreeButtonText": "Discard Changes",
+    "discardChangesDialogDisagreeButtonText": "Cancel",
+    "implementationFormPlaceholderText": "Select type",
+    "jsonMaxLineLengthLabel": "JSON Max Line Length",
+    "jsonMaxLineLengthPlaceholder": "Select JSON Max Line Length"
+}

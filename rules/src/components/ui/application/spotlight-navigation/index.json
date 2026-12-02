@@ -1,0 +1,347 @@
+{
+    "categories": [
+        {
+            "category": "all"
+        },
+        {
+            "category": "home",
+            "menuList": [
+                {
+                    "name": "dashboard",
+                    "path": "/",
+                    "icon": "Home"
+                }
+            ]
+        },
+        {
+            "category": "analytics",
+            "menuList": [
+                {
+                    "name": "autoComplete",
+                    "path": "/search-reports/auto-complete",
+                    "icon": "AutoModeOutlined"
+                },
+                {
+                    "name": "searches",
+                    "path": "/search-reports/searches",
+                    "icon": "Search"
+                },
+                {
+                    "name": "zeroResultSearchReport",
+                    "path": "/search-reports/zero-result-searches",
+                    "icon": "SearchOff"
+                },
+                {
+                    "name": "filtersReport",
+                    "path": "/search-reports/filters",
+                    "icon": "FilterAltOutlined"
+                },
+                {
+                    "name": "spellCorrectionReport",
+                    "path": "/search-reports/spell-correction",
+                    "icon": "Spellcheck"
+                },
+                {
+                    "name": "overallSearchActivity",
+                    "path": "/search-reports/overall-search-activity",
+                    "icon": "PageviewOutlined",
+                    "disableMenu": true,
+                    "isAdminOnly": true
+                },
+                {
+                    "name": "productsInsights",
+                    "path": "/search-reports/product-insights",
+                    "icon": "Widgets"
+                },
+                {
+                    "name": "conversationalAssistantReport",
+                    "path": "/search-reports/conversational-assistant",
+                    "featurePermissions": "conversational-search-enabled",
+                    "icon": "QuestionAnswerOutlined"
+                },
+                {
+                    "name": "category",
+                    "path": "/merchandising-reports/category",
+                    "icon": "Category"
+                },
+                {
+                    "name": "campaigns",
+                    "path": "/merchandising-reports/campaigns",
+                    "icon": "ShoppingCartOutlined"
+                },
+                {
+                    "name": "experimentsReport",
+                    "path": "/merchandising-reports/experiments",
+                    "icon": "ScienceOutlined"
+                },
+                {
+                    "name": "onSiteRecommendations",
+                    "path": "/personalization-reports/product-recommendations",
+                    "icon": "GroupWork"
+                },
+                {
+                    "name": "emailRecommendations",
+                    "path": "/personalization-reports/email-recommendations",
+                    "icon": "MailOutlined"
+                },
+                {
+                    "name": "smsRecommendations",
+                    "path": "/personalization-reports/sms-recommendations",
+                    "icon": "PhoneOutlined"
+                },
+                {
+                    "name": "bundleRecommendationReport",
+                    "path": "/personalization-reports/bundle-recommendations",
+                    "icon": "AnimationOutlined",
+                    "featurePermissions": "bundle-recommendations"
+                },
+                {
+                    "name": "googleAnalyticsInsights",
+                    "path": "/insights-reports/google-analytics-insights",
+                    "icon": "Google"
+                },
+                {
+                    "name": "beaconDataQualityReport",
+                    "path": "/support-reports/beacon-data-quality",
+                    "icon": "DataUsage",
+                    "isAdminOnly": true
+                },
+                {
+                    "name": "beaconDataQualityCustomerReport",
+                    "path": "/support-reports/beacon-data-quality-customer-report",
+                    "icon": "DataUsage"
+                }
+            ]
+        },
+        {
+            "category": "personalization",
+            "menuList": [
+                {
+                    "name": "recommendations",
+                    "path": "/on-site/recommendation-profiles",
+                    "icon": "AccountCircleOutlined",
+                    "featurePermissions": "personalized-recommendations",
+                    "showMarketingIcon": true
+                },
+                {
+                    "name": "bundling",
+                    "path": "/on-site/bundle-profiles",
+                    "icon": "AnimationOutlined",
+                    "featurePermissions": "bundle-recommendations",
+                    "showMarketingIcon": true
+                },
+                {
+                    "name": "searchAndCategory",
+                    "path": "/on-site/search-category",
+                    "icon": "ManageSearchOutlined",
+                    "featurePermissions": "personalized-search",
+                    "showMarketingIcon": true
+                },
+                {
+                    "name": "marketingAutomaton",
+                    "path": "/off-site/recommendation-profiles?tab=messaging-recommendations",
+                    "icon": "CampaignOutlined",
+                    "featurePermissions": "email-recommendations,personalized-segments",
+                    "showMarketingIcon": true
+                },
+                {
+                    "name": "rulesAndSettings",
+                    "path": "/personalization-settings/rules-settings?tab=system-status",
+                    "icon": "RuleOutlined",
+                    "featurePermissions": "personalization-generator",
+                    "showMarketingIcon": true
+                }
+            ]
+        },
+        {
+            "category": "merchandising",
+            "menuList": [
+                {
+                    "name": "badges",
+                    "path": "/visual-promotions/badges?tab=left-position",
+                    "icon": "ViewAgendaOutlined",
+                    "featurePermissions": "customer-configured-badges",
+                    "showMarketingIcon": true
+                },
+                {
+                    "name": "allCampaigns",
+                    "path": "/visual-merchandising/campaigns",
+                    "icon": "LocalMallOutlined"
+                }
+            ]
+        },
+        {
+            "category": "previewAndRefine",
+            "menuList": [
+                {
+                    "name": "searchPreview",
+                    "path": "/preview/search-preview?siteId=__site__Id",
+                    "icon": "PageviewOutlined"
+                }
+            ]
+        },
+        {
+            "category": "searchCustomizations",
+            "menuList": [
+                {
+                    "name": "synonyms",
+                    "path": "/search-optimizations/synonyms?tab=grouped",
+                    "icon": "SyncAlt"
+                },
+                {
+                    "name": "redirects",
+                    "path": "/search-optimizations/redirects",
+                    "icon": "AltRoute"
+                },
+                {
+                    "name": "queryReplacement",
+                    "path": "/search-optimizations/query-replacement",
+                    "icon": "Sync"
+                },
+                {
+                    "name": "exactMatch",
+                    "path": "/search-optimizations/exact-match",
+                    "icon": "CopyAll"
+                },
+                {
+                    "name": "ignoreTerms",
+                    "path": "/search-optimizations/ignore-terms",
+                    "icon": "Block"
+                },
+                {
+                    "name": "spellCorrectionBlocklist",
+                    "path": "/search-optimizations/spell-correction-blocklist",
+                    "icon": "ChecklistRtl"
+                },
+                {
+                    "name": "nlp",
+                    "path": "/search-optimizations/nlp-product-discovery",
+                    "icon": "NavigationSparkleSecondaryMain",
+                    "featurePermissions": "nlp-summarization-enabled",
+                    "showMarketingIcon": true
+                },
+                {
+                    "name": "conversationalSearch",
+                    "path": "/search-optimizations/conversational-search?tab=overview",
+                    "icon": "QuestionAnswerOutlined",
+                    "featurePermissions": "conversational-search-enabled",
+                    "showMarketingIcon": true
+                },
+                {
+                    "name": "hybridSearch",
+                    "path": "/search-optimizations/hybrid-search?tab=overview",
+                    "icon": "SearchOutlined",
+                    "featurePermissions": "hybrid-search-enabled",
+                    "showMarketingIcon": true
+                },
+                {
+                    "name": "advancedSettings",
+                    "path": "/search-optimizations/advanced-settings",
+                    "icon": "SettingsInputAntenna",
+                    "isAdminOnly": true
+                },
+                {
+                    "name": "backgroundConfigurations",
+                    "path": "/search-optimizations/background-configurations?tab=background-filters",
+                    "icon": "SettingsOutlined",
+                    "isAdminOnly": true
+                },
+                {
+                    "name": "autoComplete",
+                    "path": "/search-optimizations/auto-complete",
+                    "icon": "AutoModeOutlined"
+                },
+                {
+                    "name": "filtering",
+                    "path": "/display-settings/filtering?tab=pinned",
+                    "icon": "FilterList"
+                },
+                {
+                    "name": "sorting",
+                    "path": "/display-settings/sorting",
+                    "icon": "SortByAlpha"
+                }
+            ]
+        },
+        {
+            "category": "data",
+            "menuList": [
+                {
+                    "name": "dataSources",
+                    "path": "/data-connectors/data-sources",
+                    "icon": "DynamicFeedOutlined"
+                },
+                {
+                    "name": "externalAuthorization",
+                    "path": "/data-connectors/external-authorizations",
+                    "icon": "LinkOutlined"
+                },
+                {
+                    "name": "fieldSettings",
+                    "path": "/data-configurations/field-settings",
+                    "icon": "Dashboard"
+                },
+                {
+                    "name": "coreMapping",
+                    "path": "/data-configurations/core-mappings?tab=standard-mappings",
+                    "icon": "SwapCalls"
+                },
+                {
+                    "name": "dataTransformations",
+                    "path": "/data-configurations/data-transformations?tab=record",
+                    "icon": "FilterList"
+                }
+            ]
+        },
+        {
+            "category": "settings",
+            "menuList": [
+                {
+                    "name": "siteInformation",
+                    "path": "/site-management/site-information?tab=site-info",
+                    "icon": "LanguageOutlined",
+                    "isAdminOnly": true
+                },
+                {
+                    "name": "manageFeatures",
+                    "path": "/site-management/manage-features",
+                    "icon": "SettingsOutlined",
+                    "isAdminOnly": true
+                },
+                {
+                    "name": "siteAnduserManagement",
+                    "path": "/site-management/site-user-management",
+                    "icon": "PersonOutlined",
+                    "disableMenu": true,
+                    "isAdminOnly": true
+                },
+                {
+                    "name": "copySite",
+                    "path": "/site-management/copy-site",
+                    "icon": "LibraryBooksOutlined",
+                    "isAdminOnly": true
+                }
+            ]
+        },
+        {
+            "category": "sync",
+            "menuList": [
+                {
+                    "name": "syncStatus",
+                    "path": "/data-sync",
+                    "icon": "FileDownloadOutlined"
+                }
+            ]
+        },
+        {
+            "category": "accountDetails",
+            "menuList": [
+                {
+                    "name": "myAccount",
+                    "path": "/my-account",
+                    "icon": "AccountCircleOutlined"
+                }
+            ]
+        }
+    ]
+}

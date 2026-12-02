@@ -1,0 +1,31 @@
+enum IndustryType {
+    ADULT = 'Adult',
+    APPAREL_AND_FASHION = 'Apparel & Fashion',
+    ARTS_AND_CRAFTS = 'Arts & Crafts',
+    AUTOMOTIVE = 'Automotive',
+    B2B_WHOLESALE = 'B2B/Wholesale',
+    BABY_PRODUCTS = 'Baby Products',
+    BEAUTY = 'Beauty',
+    BUSINESS_SERVICES = 'Business Services',
+    DURABLE_GOODS_NEC_FOOD_AND_BEVERAGES = 'Durable Goods, Nec, Food & Beverages',
+    EDUCATION_AND_TRAINING = 'Education & Training',
+    ENTERTAINMENT = 'Entertainment',
+    FASHION_AND_APPAREL = 'Fashion & Apparel',
+    FLOWERS_AND_GIFTS = 'Flowers & Gifts',
+    FOOD_AND_DRINK = 'Food & Drink',
+    HARDWARE_AND_HOME_IMPROVEMENT = 'Hardware & Home Improvement',
+    HEALTH_AND_WELLNESS = 'Health & Wellness',
+    HOME_AND_DECOR = 'Home & Decor',
+    JEWELRY = 'Jewelry',
+    LAWN_AND_GARDEN = 'Lawn & Garden',
+    MANUFACTURING = 'Manufacturing',
+    MASS_MERCHANT = 'Mass Merchant',
+    OFFICE_PRODUCTS = 'Office Products',
+    OTHER = 'Other',
+    PET_PRODUCTS = 'Pet Products',
+    SPORTS_AND_OUTDOORS = 'Sports & Outdoors',
+    TECHNOLOGY = 'Technology',
+    TOYS = 'Toys'
+}
+
+export default IndustryType;

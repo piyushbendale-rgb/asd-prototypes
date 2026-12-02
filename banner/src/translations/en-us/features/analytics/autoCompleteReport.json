@@ -1,0 +1,10 @@
+{
+    "pageTitle": "Autocomplete | Athos Console",
+    "pageDescription": "Autocomplete | Athos Console",
+    "pageHeader": "Autocomplete",
+    "pageSubHeader": "Understand how shoppers interact with autocomplete to discover products before completing a search.",
+    "athosReportsToggleButtonLabel": "Switch to Athos Reports",
+    "legacyReportsToggleButtonLabel": "Switch to Legacy Reports",
+    "athosReportsGeneralLabel": "Return to the Athos Commerce report to see your current and latest analytics data.",
+    "legacyReportsGeneralLabel": "Switch to the Legacy report to view your past analytics from before upgrading to Athos Commerce."
+}

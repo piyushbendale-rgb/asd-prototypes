@@ -1,0 +1,22 @@
+export type SupplementalFeed = {
+    supplementaryProductFilterTitle: string;
+    supplementaryProductFilterDescription: string;
+    supplementaryProductFilterFormDiscardChangesButtonLabel: string;
+    supplementaryProductFilterFormSaveChangesButtonLabel: string;
+    supplementaryProductFilterFormActionSnackbarMessage: string;
+    pageTitle: string;
+    pageDescription: string;
+    pageHeader: string;
+    pageSubHeader: string;
+    createFormProductFilterClassTitle: string;
+    createFormProductFilterTypeTitle: string;
+    createFormProductFilterOrderTitle: string;
+    createFormFilterScriptTitle: string;
+    'createFormProductFilterTypeLabel-input': string;
+    'createFormProductFilterTypeLabel-output': string;
+    discardChangesDialogConfirmationText: string;
+    discardChangesDialogTitle: string;
+    discardChangesDialogAgreeButtonText: string;
+    discardChangesDialogDisagreeButtonText: string;
+    [key: string]: string;
+};

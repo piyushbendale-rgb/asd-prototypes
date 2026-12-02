@@ -1,0 +1,7 @@
+{
+    "placeholder": "Select a site",
+    "currentLabel": "CURRENT SITE",
+    "websitesLabel": "OTHER SITES",
+    "websiteLabel": "SITE",
+    "selectionSuccessLabel": "You are now managing __selectedWebsite__ (__selectedWebsiteId__)."
+}

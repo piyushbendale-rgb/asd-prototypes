@@ -1,0 +1,43 @@
+export type Yotpo = {
+    pageTitle: string;
+    pageDescription: string;
+    pageHeader: string;
+    pageSubHeader: string;
+    editFormSnackbarSuccessLabel: string;
+    discardChangesDialogConfirmationText: string;
+    discardChangesDialogTitle: string;
+    discardChangesDialogAgreeButtonText: string;
+    discardChangesDialogDisagreeButtonText: string;
+    createFormCreateTitle: string;
+    createFormEditTitle: string;
+    connectorsListKlaviyoTitle: string;
+    connectorsListKlaviyoWebsites: string;
+    connectorsListKlaviyoStatus: string
+    connectorsListKlaviyoManageButtonLabel: string;
+    connectorsTableColumnWebsites: string;
+    connectorsTableColumnRestricted: string;
+    revokeAccessDialogTitle: string;
+    revokeAccessDialogDisagreeText: string;
+    revokeAccessDialogAgreeText: string;
+    revokeAccessDialogConfirmationText: string;
+    deleteWebsiteDialogTitle: string;
+    deleteWebsiteDialogDisagreeText: string;
+    deleteWebsiteDialogAgreeText: string;
+    deleteWebsiteDialogConfirmationText: string;
+    formChooseAWebsiteLabel: string;
+    reverifyButtonLabel: string;
+    revokeAccessButtonLabel: string;
+    formFilterLabel: string;
+    formFilterPlaceholder: string;
+    noWebsiteSelected: string;
+    noteRedirect: string;
+    formDiscardButtonLabel: string;
+    formUpdateButtonLabel: string;
+    formAuthorizeButtonLabel: string;
+    tooltipVerify: string;
+    tooltipRevoke: string;
+    formAlreadyAuthenticated: string;
+    websiteCannotBeRemovedTooltip: string;
+    websitesAlreadyConnectedNote: string;
+    [key: string]: string;
+}

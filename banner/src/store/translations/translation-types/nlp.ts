@@ -1,0 +1,33 @@
+export type NLP = {
+    pageTitle: string;
+    pageDescription: string;
+    pageHeader: string;
+    pageSubHeader: string;
+    nlpEnableBannerHeader: string;
+    nlpEnableBannerTitle: string;
+    nlpEnableBannerSubtitle: string;
+    activateNowButtonLabel: string;
+    disableNLPButtonLabel: string;
+    nlpDisableBannerTitle: string;
+    nlpDisableBannerSubtitle: string;
+    enableFormTitle: string;
+    enableFormDefaultSelectionBodyText: string;
+    enableFormCustomFieldSelectionBodyText: string;
+    enableFormDefaultSelectionTitle: string;
+    enableFormCustomFieldSelectionTitle: string;
+    enableFormDefaultSelectionSubitle: string;
+    enableFormCustomFieldSelectionSubtitle: string;
+    enableFormFieldLabel: string;
+    enableFormDiscardButtonLabel: string;
+    enableFormEnableNlpButtonLabel: string;
+    enableFormSelectFieldLabel: string;
+    enableFormNlpSnackbarEnabledLabel: string;
+    enableFormNlpSnackbarDisabledLabel: string;
+    nlpEnableBanner: string;
+    contactCustomerSuccessText: string;
+    contactCustomerSuccessEmailID: string;
+    discardChangesDialogConfirmationText: string;
+    discardChangesDialogTitle: string;
+    discardChangesDialogAgreeButtonText: string;
+    discardChangesDialogDisagreeButtonText: string;
+}

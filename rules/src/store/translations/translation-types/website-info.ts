@@ -1,0 +1,25 @@
+export type WebsiteInfo = {
+    tabPanelHeaderLabel: string;
+    tabPanelSubheaderLabel: string;
+    editFormSnackbarSuccessLabel: string;
+    websitInfoFormNameLabel: string;
+    websitInfoFormDomainNameLabel: string;
+    websitInfoFormIndustryLabel: string;
+    websitInfoFormDefaultCurrencyLabel: string;
+    websitInfoFormPriorityTypeLabel: string;
+    websitInfoFormPlatformLabel: string;
+    websitInfoFormNamePlaceholderText: string;
+    websitInfoFormDomainNamePlaceholderText: string;
+    websitInfoFormIndustryPlaceholderText: string;
+    websitInfoFormDefaultCurrencyPlaceholderText: string;
+    websitInfoFormPriorityTypePlaceholderText: string;
+    websitInfoFormPlatformPlaceholderText: string;
+    catalogWebsiteLabel: string;
+    catalogWebsitePlaceholderText: string;
+    websitInfoFormMigrationCodeLabel: string;
+    websitInfoFormMigrationCodePlaceholderText: string;
+    websitInfoFormExtractorSizeText: string;
+    websitInfoFormExtractorSizePlaceholderText: string;
+    websitInfoFormTransformerSizeText: string;
+    websitInfoFormTransformerSizePlaceholderText: string;
+};

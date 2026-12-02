@@ -1,0 +1,11 @@
+{
+    "editFormSnackbarSuccessLabel": "Notes successfully updated.",
+    "devNotesSectionTitle": "Notes",
+    "devNotesSectionSubTitle": "Add notes for the site, such as implementation details and customizations.",
+    "devNotesFormLabelText": "Notes",
+    "devNotesFormPlaceholderText": "Type notes",
+    "discardChangesDialogConfirmationText": "Are you sure you want to discard this Dev Note? The Dev Note changes will be discarded, and this action cannot be undone.",
+    "discardChangesDialogTitle": "Discard Dev Note",
+    "discardChangesDialogAgreeButtonText": "Discard Changes",
+    "discardChangesDialogDisagreeButtonText": "Cancel"
+}

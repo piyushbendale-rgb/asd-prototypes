@@ -1,0 +1,17 @@
+{
+    "pageTitle": "Site Information | Athos Console",
+    "pageDescription": "Site Information | Athos Console",
+    "pageHeader": "Site Information",
+    "pageSubHeader": "This information is reserved for support admins to manage essential site details and settings.",
+    "websiteInformation": "Site Info",
+    "devNotes": "Notes",
+    "implementation": "Implementation",
+    "engineeringZone": "Engineering Zone",
+    "createFormDiscardChangesButtonLabel": "Discard",
+    "createFormSaveChangesButtonLabel": "Save",
+    "createFormActionSnackbarMessage": "You have unsaved changes.",
+    "discardChangesDialogConfirmationText": "Are you sure you want to discard this Site Information? The Site Information changes will be discarded, and this action cannot be undone.",
+    "discardChangesDialogTitle": "Discard Site Information",
+    "discardChangesDialogAgreeButtonText": "Discard Changes",
+    "discardChangesDialogDisagreeButtonText": "Cancel"
+}

@@ -1,0 +1,10 @@
+{
+    "pageTitle": "Spell Corrections | Athos Console",
+    "pageDescription": "Spell Corrections | Athos Console",
+    "pageHeader": "Spell Corrections",
+    "pageSubHeader": "See how often misspellings occur and how your site corrects them, so you can optimize for a smoother search experience.",
+    "athosReportsToggleButtonLabel": "Switch to Athos Reports",
+    "legacyReportsToggleButtonLabel": "Switch to Legacy Reports",
+    "athosReportsGeneralLabel": "Return to the Athos Commerce report to see your current and latest analytics data.",
+    "legacyReportsGeneralLabel": "Switch to the Legacy report to view your past analytics from before upgrading to Athos Commerce."
+}

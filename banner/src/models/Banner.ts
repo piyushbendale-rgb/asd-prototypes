@@ -1,0 +1,115 @@
+// PROTOTYPE: new model for the reusable banner library (Merchandising > Visual Promotions > Banners).
+// The content fields match a campaign banner (Campaign['contents'][0]) so a library banner can be
+// dropped into a campaign unchanged; the library adds name, enabled, placements, schedule and a mobile variant.
+
+export type BannerContentType = 'html' | 'image' | 'video';
+
+// Same placement keys the campaign editor uses (labels: Primary, Secondary, Left, Inline, Footer).
+export type BannerPlacement = 'header' | 'banner' | 'left' | 'inline' | 'footer';
+
+export const BANNER_PLACEMENTS: Array<BannerPlacement> = ['header', 'banner', 'left', 'inline', 'footer'];
+
+export type BannerContent = {
+    type: BannerContentType;
+    src: string;
+    href: string;
+    alt: string;
+    title: string;
+    width: string;
+    height: string;
+    html: string;
+    // The asset this content was taken from (Assets library), if any. Typing over the URL or HTML unlinks it.
+    assetId?: number | null;
+};
+
+// How many product tiles an Inline banner covers in the results grid (columns × rows). Phones show at most 2 columns.
+export type BannerInlineSize = {
+    columns: number;
+    rows: number;
+};
+
+export const DEFAULT_INLINE_SIZE: BannerInlineSize = { columns: 1, rows: 1 };
+
+export type BannerCampaignUsage = {
+    id: number;
+    title: string;
+    placement: BannerPlacement;
+};
+
+export type Banner = {
+    id: number;
+    name: string;
+    enabled: boolean;
+    // A draft is being worked on: it never shows on the site, whatever enabled and the dates say.
+    draft: boolean;
+    // Where the banner is designed to fit. A campaign can only place it in one of these.
+    placements: Array<BannerPlacement>;
+    // Only used when the placement is Inline.
+    inlineSize: BannerInlineSize;
+    desktop: BannerContent;
+    // null: mobile shows the desktop content.
+    mobile: BannerContent | null;
+    // ISO dates; null start = now, null end = never (same as campaigns).
+    startAt: string | null;
+    endAt: string | null;
+    // Campaigns that use this banner, and where. Set from the banner editor (Campaigns card) or a campaign.
+    campaigns: Array<BannerCampaignUsage>;
+    createdAt: string;
+    updatedAt: string;
+};
+
+export type SaveBanner = Omit<Banner, 'id' | 'createdAt' | 'updatedAt'>;
+
+export enum BannerStatus {
+    LIVE = 'live',
+    SCHEDULED = 'scheduled',
+    EXPIRED = 'expired',
+    OFF = 'off',
+    DRAFT = 'draft',
+}
+
+// Banner performance: the list's Performance column and the banner's Performance drawer, over the chosen period
+// (days, ending today).
+export type BannerStatsPeriod = 7 | 30 | 90;
+
+export const BANNER_STATS_PERIODS: Array<BannerStatsPeriod> = [7, 30, 90];
+
+export const DEFAULT_BANNER_STATS_PERIOD: BannerStatsPeriod = 30;
+
+// What the list's Performance column shows (its header dropdown) and the drawer's chart plots.
+export type BannerStatsMetric = 'impressions' | 'clicks' | 'ctr' | 'revenue';
+
+export const BANNER_STATS_METRICS: Array<BannerStatsMetric> = ['impressions', 'clicks', 'ctr', 'revenue'];
+
+export type BannerStatsTotals = {
+    impressions: number;
+    clicks: number;
+    orders: number;
+    // In the site's currency.
+    revenue: number;
+};
+
+export type BannerStatsDay = BannerStatsTotals & {
+    // ISO date (YYYY-MM-DD).
+    date: string;
+};
+
+export type BannerStats = BannerStatsTotals & {
+    bannerId: number;
+    // One entry per day of the period, oldest first.
+    daily: Array<BannerStatsDay>;
+    // The same length of time just before the period. All zero: nothing to compare with.
+    previous: BannerStatsTotals;
+};
+
+export type BannerCampaignStats = BannerStatsTotals & {
+    campaignId: number;
+    title: string;
+    placement: BannerPlacement;
+};
+
+// The drawer's extra breakdowns.
+export type BannerStatsDetail = BannerStats & {
+    campaigns: Array<BannerCampaignStats>;
+    devices: { desktop: BannerStatsTotals; mobile: BannerStatsTotals };
+};

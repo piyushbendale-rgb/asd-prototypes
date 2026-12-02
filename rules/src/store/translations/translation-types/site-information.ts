@@ -1,0 +1,20 @@
+export type SiteInformation = {
+    pageTitle: string;
+    pageDescription: string;
+    pageHeader: string;
+    pageSubHeader: string;
+    websiteInformation: string;
+    devNotes: string;
+    implementation: string;
+    engineeringZone: string;
+    createFormDiscardChangesButtonLabel: string;
+    createFormSaveChangesButtonLabel: string;
+    createFormActionSnackbarMessage: string;
+    implementationSectionTitle: string;
+    implementationSectionSubTitle: string;
+    implementationFormLabelText: string;
+    discardChangesDialogConfirmationText: string;
+    discardChangesDialogTitle: string;
+    discardChangesDialogAgreeButtonText: string;
+    discardChangesDialogDisagreeButtonText: string;
+};

@@ -1,0 +1,74 @@
+{
+  "label": {
+    "productTip": "Product Tip",
+    "downloadToolTipText": "Download"
+  },
+  "snackbar": {
+    "actionButtonDismiss": "Dismiss",
+    "actionButtonRefresh": "Refresh"
+  },
+  "link": {
+    "learnMoreLabel": "Learn More"
+  },
+  "button": {
+    "refreshLabel": "Refresh"
+  },
+  "error": {
+    "network": "Something went wrong; please retry.",
+    "badRequest": "Bad request; please verify data and retry.",
+    "unAuthorized": "Something went wrong; please refresh page.",
+    "resourceNotFound": "Resource not found.",
+    "server": "Something went wrong; please retry."
+  },
+  "success": {
+    "genericMessage": "Operation successful"
+  },
+  "validations": {
+    "required": "The field is required.",
+    "invalidField": "Invalid field",
+    "invalidValue": "Invalid value",
+    "minFieldError": "At least one field is required.",
+    "noQuotationMarks": "Do not surround words with quotation marks.",
+    "somethingWentWrong": "Error: Something went wrong. Please wait a few minutes and retry.",
+    "quotationInvalidMarks": "Invalid field",
+    "emptyFile": "File is empty.",
+    "fileFormat": "Unsupported format.",
+    "fileSize": "File is too large.",
+    "noFileSelected": "No file is selected.",
+    "minLength": "Atleast one character required",
+    "maxLength": "Do not exceed more than __length__ characters",
+    "noSpecialCharacters": "Do not use special characters.",
+    "minTwoPair": "Required at least a comma-separated pair of values.",
+    "noTrailingCommas": "Remove trailing comma.",
+    "noRecordsFound": "No records found in CSV file.",
+    "selectABannerPlacement": "Select a banner placement.",
+    "inlineBannerPosition": "Position must be greater than zero",
+    "inlineBannerPositionAlreadyExist": "Position Already Exist",
+    "pinPositionAlreadyExist": "Pin Product Already Exist",
+    "slotsPositionNotAllowed": "This position is not allowed or exist in the current slots configuration.",
+    "invalidData": "Invalid data format in CSV file."
+  },
+  "comingSoon": {
+    "comingSoonContentTitle": "Coming Soon",
+    "comingSoonContentSubtitle": "Stay tuned with us",
+    "comignSoonContentButtonText": "Close"
+  },
+  "redirect": {
+    "pageTitle": "Redirect",
+    "pageDescription": "Redirect",
+    "redirectContentTitle": "Redirecting...",
+    "redirectContentSubtitle": "This feature/page is deprecated. Redirecting you shortly..."
+  },
+  "dataTable": {
+    "sortByColumnAsc": "Sort by {column} ascending",
+    "sortByColumnDesc": "Sort by {column} descending",
+    "sortedByColumnAsc": "Sorted by {column} ascending",
+    "sortedByColumnDesc": "Sorted by {column} descending",
+    "clearSearch": "Clear search",
+    "goToNextPage": "Go to next page",
+    "goToPreviousPage": "Go to previous page",
+    "move": "Move",
+    "filteringByColumn": "Filtering by {column} - {filterValue}",
+    "toggleSelectAll": "Select All"
+  }
+}

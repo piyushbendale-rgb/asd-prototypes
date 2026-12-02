@@ -1,0 +1,10 @@
+export const BOX_SKELETON = 'boxSkeleton';
+export const TABLE_SKELETON = 'tableSkeleton';
+export const REPORTING_SKELETON = 'reportingSkeleton';
+export const ADMIN_TABLE_SKELETON = 'adminTableSkeleton';
+export const PRODUCT_LIST_SKELETON = 'productListSkeleton';
+export const TAB_FORM_VIEW_SKELETON = 'tabFormViewSkeleton';
+export const MARKETING_PAGE_SKELETON = 'marketingPageSkeleton';
+export const EXPERIMENT_TABLE_SKELETON = 'experimentTableSkeleton';
+export const TABLE_WITH_SEARCH_SKELETON = 'tableWithSearchSkeleton';
+export const PRODUCT_LIST_EXPERIMENT_SKELETON = 'productListExperimentSkeleton';

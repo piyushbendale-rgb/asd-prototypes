@@ -1,0 +1,104 @@
+# Banners list page: layout
+
+**Date:** 2026-12-01
+**Screen:** Merchandising › Visual Promotions › Banners (the list page)
+**Chosen:** Current table, **minus the Fits column**, with **Status shown as a label**
+**Archive:** `src/components/ui/pages/visual-promotions/banners/list-variants/archive/` (all rounds, every variant kept)
+
+## Decision
+
+Keep the console's table (`BannersList.tsx`): search, column filters and sorting, thumbnail + name, Status,
+Schedule, Used In, Last Updated, Enabled, Options. Remove **Fits** (the placement chips). Its width went to Banner
+(+8%), Schedule (+4%), Used In (+2%) and Last Updated (+2%).
+
+**Status is a label (chip), not coloured text**, in the list and the Preview dialog. It is a solid pill (24px tall,
+fully rounded, 13px / 400) with white text on every status, restyled from a reference the reviewer liked. Each fill is
+the brightest shade of its theme scale where white text still passes AA: Active `green.dark3` (5.1:1), Scheduled
+`blue.dark2` (4.6:1), Ended and Disabled the same slate `blueGrey.dark` (5.4:1). Ended was red at first; it is grey now
+because an ended banner is not an error. The reference also had a "Broken" state; banners have no such state, so it
+was not added.
+
+Follow-up changes the same day, from the reviewer:
+
+- **Header:** Add New Banner sits beside the page title, with a **Knowledge Base** link (new tab) to its left. The
+  Redirects-style button bar and its top rule are gone. The link points at the help centre home until a banner
+  library article exists (`banners.knowledgeBaseLink`).
+- **Search** is on its own row above the table (same size as the table's search). It matches the banner name or a
+  campaign that uses it.
+- **Columns:** Enabled first, then Status, then Banner. **Type** is no longer a column: it shows under the name with
+  its icon, next to the mobile mark. Filtering by type went with the column.
+- **Last Updated** shows date and time (`MM/DD/YYYY h:mm A`).
+- **Rows** have 12px above and below their content (the console table's cells have 2px).
+- **Enabled** is just the toggle: no column header and no "Enabled / Disabled" text beside it, since the Status label
+  already says Disabled. The column is 72px. For screen readers each switch is named "Enabled: <banner name>".
+- **Status dropdown** beside the search: All statuses (default), Live, Scheduled, Ended, Disabled. It replaces the
+  Status column's own filter. With nothing to show it says "No <status> banners right now."
+- **The page scrolls, not the table**: the console caps tables at the screen height minus 368px; this table has no cap.
+- **Knowledge Base** link is 14px / 500, the same as the button (the console Link inherits the 16px body text).
+- **Wording and formats:** "Live" is now **Active** (label, dropdown, Preview). A banner with no dates shows **Always**
+  instead of "Now - Forever" (one open end still reads "Now - …" / "… - Forever"). **Last Updated** reads
+  "29 Nov, 2026 19:30" (three-letter month, 24-hour). Banner names are semibold (600). "Always" is a step lighter
+  (`greyColor.dark`, still AA) so dated schedules stand out.
+
+Where a banner fits is still set and shown on the Add / Edit Banner page (Where It Fits) and in the Preview dialog
+("Fits:"). The list no longer filters by placement.
+
+## Why
+
+The reviewer explored three rounds of alternatives and came back to the table. Fits was noise in the list: it's a
+property you set once when building the banner, not something you scan for day to day.
+
+## Rejected options
+
+| Round | Variant | Direction | Why it lost |
+|---|---|---|---|
+| 1 | Gallery | Visual-first cards, status tabs, sort | Fewer banners per screen; drops the table's filters and column sort |
+| 1 | Schedule | Grouped by time, rows with a 10-week timeline | Timeline adds little for always-on banners; no column filters |
+| 1 | Table + panel | Table plus a details side panel | Squeezes the table on a 13-inch laptop; the console table has no row-click support, so it needed a workaround |
+| 2 | Grouped cards | Status sections of big preview cards | Tall page; built on round 1's cards rather than the table |
+| 2 | Grouped rows + timeline | Status sections of rows with a wide preview and timeline | As above (round 2 riffed the wrong variant; the reviewer meant the table) |
+| 2 | Status board | Four status columns of cards | Narrow columns at 1280; uneven column lengths |
+| 3 | Grouped tables / One table with group rows / Large previews | The table split or grouped by status, bigger previews, no Fits | Stopped unfinished: the reviewer decided the plain table minus Fits was enough. One-table grouping also needed workarounds in the console table (row expansion off by default, group labels wrap in the 48px expand column) |
+
+## What would reopen this
+
+- Merchandisers report they can't tell banners apart in the list → round 1 Gallery / round 3 bigger previews.
+- Banner scheduling overlaps become a support problem → round 1 Schedule / round 2 timeline rows.
+- People keep opening Preview just to see where a banner is used → round 1 Table + panel.
+
+**Draft (added 2026-12-01).** A banner can be a Draft: it never shows on the site, whatever its dates or campaigns.
+The list shows it as a light pill (blueGrey.light4 with blueGrey.dark4 text, 12.4:1) so it reads as unfinished
+next to the solid pills, and its on/off switch is locked: a draft is finished in the editor (Status: Enabled).
+The Status filter has a Draft option. Duplicating a banner now makes a draft in no campaigns.
+
+**Performance and Columns (added 2026-12-02).** The reviewer asked for analytics with the list and a column selector.
+
+Chosen: **one Performance column with a metric switcher, plus a Performance drawer per banner** (alternatives #1 and #4).
+
+- **Performance column:** its header is a small dropdown (Impressions, Clicks, CTR, Revenue; default Impressions,
+  remembered per browser). Each cell shows the value, a sparkline of that metric per day, and the change from the
+  previous period (green up, red down, grey "New" when the banner wasn't showing before). Sorting sorts by the chosen
+  metric; clicking the dropdown doesn't sort. A banner that wasn't showing in the period (scheduled, draft, unused,
+  disabled) shows "—" with a tooltip saying why, and sorts below every real number.
+- **Performance drawer:** clicking a cell, or **View Performance** in the row's ⋯ menu, opens a 520px right drawer
+  (the search preview's facet drawer pattern): name, status, campaigns; the period; four number tiles (Impressions,
+  Clicks, CTR, Revenue, each with change) that pick what the chart shows; orders and conversion rate; a bar chart per
+  day (the dashboard's daily revenue chart); a by-campaign table; a desktop / phones split; definitions. Footer:
+  Edit Banner and Close. Loading skeletons, a failed state with Try again, and two empty states (not used in any
+  campaign / not showing in this period).
+- **Period:** a dropdown at the right of the toolbar, shared by the list and the drawer. A bare "Last 30 days" didn't
+  say what it filtered or which days it meant, so it is labelled **Performance period** (outlined label on the border)
+  and each option shows its dates: "Last 30 days · Nov 3 – Dec 2" (7 / 30 / 90 days, default 30, up to and including
+  today; the year is added when the range crosses one). Changing it reloads only the numbers.
+- **No column selector, no Last Updated.** A Columns button was built and then removed at the reviewer's request; with
+  nothing to turn it back on, Last Updated was dropped from the list. The columns are Enabled, Status, Banner,
+  Schedule, Used In, Performance, Options, and fit 1280px and up with the console's own cell padding and no sideways
+  scroll.
+
+Rejected the same day:
+
+| Variant | Why it lost |
+|---|---|
+| Two column groups, Details left and Performance right (Impressions, Clicks, CTR, Revenue, Orders, Conv. Rate, Trend), scrolling sideways with Enabled / Status / Banner pinned | Numbers sat off-screen on a laptop; the reviewer said it didn't look good |
+| The same two groups squeezed to fit without scrolling (Schedule and Last Updated off by default, tighter cell padding) | Still crowded; the reviewer didn't like the split-table idea at all |
+| A Columns button (popover of checkboxes, Reset to default, remembered per browser) | Not wanted: the reviewer asked for it to be removed once the list had a single Performance column |

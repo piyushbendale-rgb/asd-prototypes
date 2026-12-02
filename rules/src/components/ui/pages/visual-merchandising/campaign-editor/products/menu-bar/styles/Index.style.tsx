@@ -1,0 +1,308 @@
+import theme from '@/components/theme';
+import { styled } from '@mui/material';
+import Box from '@/components/ui/common/elements/layout/Box';
+import Grid from '@/components/ui/common/elements/layout/Grid';
+import Button from '@/components/ui/common/elements/input/Button/Index';
+import MuiTypography from '@/components/ui/common/elements/layout/Typography';
+
+export const Container = styled(Box,
+    {
+        shouldForwardProp: (prop) => prop !== 'contentDrawerOpen'
+    }
+)<
+    {
+        contentDrawerOpen?: boolean
+
+    }
+>(
+    (
+        {
+            contentDrawerOpen
+        }
+    ) => (
+        {
+            width: '100%',
+            display: 'flex',
+            overflow: 'auto',
+            position: 'relative',
+            flexDirection: 'column',
+            background: theme.palette.athos.custom08,
+            [theme.breakpoints.down('laptop')]: {
+                minWidth: contentDrawerOpen ? '723px' : '991px'
+            },
+        }
+    )
+);
+
+export const TopContainer = styled(Box)({
+    gap: '10px',
+    width: '100%',
+    display: 'flex',
+    flexWrap: 'wrap',
+    padding: '0 24px',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    background: theme.palette.primary.contrastText,
+    borderBottom: `1px solid ${theme.palette.athos.custom08}`,
+});
+
+export const LeftBanners = styled(Box,
+    {
+        shouldForwardProp: (prop) => prop !== 'previewBanner'
+    }
+)<
+    {
+        previewBanner?: boolean
+
+    }
+>(
+    (
+        {
+            previewBanner
+        }
+    ) => (
+        {
+            display: 'block',
+            minWidth: previewBanner ? '150px' : '',
+        }
+    )
+);
+
+export const ProductLabel = styled(MuiTypography)({
+    height: '20px',
+    float: 'right',
+    marginTop: '8px',
+    maxWidth: '100%',
+    fontSize: '12px',
+    minWidth: '27px',
+    fontWeight: '700',
+    marginRight: '8px',
+    lineHeight: '20px',
+    padding: '0px 5px',
+    textAlign: 'center',
+    borderRadius: '4px',
+    display: 'inline-block',
+    color: theme.palette.greyColor.dark2,
+    background: theme.palette.deepPurple.accent1
+});
+
+
+export const ProductPinButton = styled(Button,
+    {
+        shouldForwardProp: (prop) => prop !== 'isPinned' && prop !== 'hasUnpinningRuleApplied'
+    }
+)<
+    {
+        isPinned?: boolean
+        hasUnpinningRuleApplied?: boolean
+
+    }
+>(
+    (
+        {
+            isPinned,
+            hasUnpinningRuleApplied
+        }
+    ) => (
+        {
+            top: isPinned ? '0' : '2px',
+            left: '4px',
+            border: 'none',
+            display: 'flex',
+            fontSize: '14px',
+            fontWeight: '700',
+            borderRadius: isPinned ? '0 0 4px 4px' : '4px',
+            padding: '8px',
+            alignItems: 'center',
+            position: 'absolute',
+            justifyContent: 'center',
+            background:
+                hasUnpinningRuleApplied
+                    ? '#D2DEEB' // color not available in palette
+                    : isPinned
+                        ? theme.palette.athos.custom08
+                        : theme.palette.primary.dark,
+            color: hasUnpinningRuleApplied
+                ? 'rgba(0, 0, 0, 0.57)'
+                : isPinned
+                    ? theme.palette.primary.dark
+                    : theme.palette.primary.contrastText,
+            '&:hover': {
+                background:
+                    hasUnpinningRuleApplied
+                        ? '#D2DEEB' // color not available in palette
+                        : isPinned
+                            ? theme.palette.athos.custom08
+                            : theme.palette.primary.dark,
+                color: hasUnpinningRuleApplied
+                    ? 'rgba(0, 0, 0, 0.57)'
+                    : isPinned
+                        ? theme.palette.primary.dark
+                        : theme.palette.primary.contrastText,
+                '& > div': {
+                    display: 'block'
+                }
+            },
+        }
+    )
+);
+
+export const ProductRemoveButton = styled(Button)({
+    top: '0',
+    right: '0',
+    border: 'none',
+    fontSize: '14px',
+    fontWeight: '500',
+    background: 'none',
+    position: 'absolute',
+    color: theme.palette.red.dark2,
+    '&:hover': {
+        color: theme.palette.red.dark2
+    }
+});
+
+export const ProductGrid = styled(Grid,
+    {
+        shouldForwardProp: (prop) => prop !== 'isLeftBannerPresent'
+    }
+)<
+    {
+        isLeftBannerPresent?: boolean
+
+    }
+>(
+    (
+        {
+            isLeftBannerPresent
+        }
+    ) => (
+        {
+            gap: '8px',
+            display: 'grid',
+            marginLeft: '0',
+            maxWidth: '100%',
+            marginTop: '8px',
+            alignItems: 'stretch',
+            boxSizing: 'border-box',
+            justifyContent: 'center',
+            width: isLeftBannerPresent ? 'calc(100% - 158px)' : '100%',
+            gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
+            gridAutoRows: '1fr'
+        }
+    )
+);
+
+export const VariantButton = styled(Button,
+    {
+        shouldForwardProp: (prop) => prop !== 'currentCampaignIndex' && prop !== 'variationColor',
+    }
+)<
+    {
+        currentCampaignIndex: boolean,
+        variationColor?: string
+    }
+>((
+    {
+        currentCampaignIndex,
+        variationColor = ''
+    }
+) => (
+    {
+        fontSize: '14px',
+        fontWeight: '500',
+        padding: '8px 16px',
+        backgroundColor: currentCampaignIndex ? variationColor : theme.palette.athos.custom08,
+        color: currentCampaignIndex ? theme.palette.primary.contrastText : theme.palette.athos.custom02,
+        '&:hover': {
+            backgroundColor: currentCampaignIndex ? variationColor : theme.palette.athos.custom08
+        },
+    }));
+
+export const ProductListBox = styled(Box)({
+    gap: '10px',
+    display: 'flex',
+    '& > div:nth-of-type(2)': {
+        gap: '8px',
+        marginTop: '0px'
+    },
+});
+
+export const Typography = styled(MuiTypography)({
+    height: '20px',
+    backgroundColor: 'transparent'
+});
+
+export const WarningNote = styled(Box)({
+    gap: '6px',
+    width: '100%',
+    padding: '10px 16px',
+    height: 'max-content',
+    background: '#FFF4E5',
+    display: 'inline-flex',
+    justifyContent: 'start',
+    alignItems: 'flex-start',
+    span: {
+        fontSize: '14px',
+        fontWeight: '500',
+        lineHeight: '22px',
+        color: theme.palette.primary.main,
+    },
+    p: {
+        fontSize: '14px',
+        fontWeight: '500',
+        lineHeight: '22px',
+        color: theme.palette.primary.main,
+    },
+    a: {
+        display: 'inline-block',
+        textDecoration: 'underline'
+    }
+});
+
+export const PinBox = styled(Box)(({ theme }) => ({
+    left: '0',
+    top: '27px',
+    width: '140px',
+    display: 'none',
+    borderRadius: '4px',
+    position: 'absolute',
+    backgroundColor: theme.palette.primary.contrastText,
+    border: `1px solid ${theme.palette.athos.custom08}`,
+    '& > button': {
+        borderRadius: 0,
+        border: 'none',
+        width: '100%',
+        height: '36px',
+        fontWeight: '700',
+        justifyContent: 'flex-start',
+        color: theme.palette.athos.custom02,
+        background: theme.palette.primary.contrastText,
+        '&:hover': {
+            border: 'none',
+            background: theme.palette.athos.custom08,
+        },
+        '&:last-of-type': {
+            borderBottom: 'none',
+        },
+    },
+}));
+
+export const HybridAlertBox = styled(Box)({
+    padding: '8px 16px',
+    borderRadius: '4px',
+    display: 'flex',
+    alignItems: 'center',
+    gap: '8px',
+    background: theme.palette.purple.light5,
+    '& p': {
+        fontWeight: 500,
+        fontSize: '14px',
+        lineHeight: '22px',
+        color: theme.palette.purple.dark2,
+    },
+    svg: {
+        path: {
+            fill: theme.palette.purple.dark3,
+        }
+    }
+});

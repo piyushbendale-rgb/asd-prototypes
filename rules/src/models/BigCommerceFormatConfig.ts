@@ -1,0 +1,41 @@
+export interface BigCommerceFormatConfig {
+    delimiter: string | null, //not used
+    quoteCharacter: string | null, //not used
+    hasHeader: boolean | null, //not used
+    includeHexColorCodes: boolean | null,
+    includeModifiers: boolean | null,
+    includeMetaFields: boolean | null,
+    bulkDownloadMetaFields: boolean | null,
+    metaFieldNamespaceWhitelist: string | null,
+    metaFieldKeyWhitelist: string | null,
+    includeVariantMetaFields: boolean | null,
+    bulkDownloadVariantMetaFields: boolean | null,
+    variantMetaFieldNamespaceWhitelist: string | null,
+    variantMetaFieldKeyWhitelist: string | null,
+    preserveLegacyCustomFields: boolean | null,
+    dataFeedType: string | null, //to check if getting used ?
+    includeUnpublishedPosts: boolean | null,
+    channels: string[] | null,
+    activeChannel: string | null,
+    enableMultiStorefront: boolean | null,
+    preserveOptionSortOrder: boolean | null,
+    thumbSize: string | null,
+    filterProductsByChannel: boolean | null,
+    includeCustomFields: boolean | null,
+    includeGPSFields: boolean | null,
+    includeProductVariantOptions: boolean | null,
+    includeProductRules: boolean | null,
+    skuOptions: boolean | null,
+    hierarchyDelimiter: string | null,
+    excludeInvisible: boolean | null,
+    includeOutOfStockOptions: boolean | null,
+    downloadCollectionChanges: boolean | null,
+    storeBaseUrl: string | null,
+    parentIdSourceFieldName: string,
+    useStandardImageUrls: boolean | null,
+    imageSource: string | null,
+    thumbnailImageSource: string | null,
+    persistentCatalogPriceFieldName: string,
+    groupBySourceFieldName: string | null,
+    personalizationAnalysisGrouping: string[] | null
+}

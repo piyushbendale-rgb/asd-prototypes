@@ -1,0 +1,12 @@
+{
+    "editFormSnackbarSuccessLabel": "Cluster configurations sucessfully updated. Re-syncing is required.",
+    "clusterSectionTitle": "Cluster Management",
+    "clusterSectionSubTitle": "Manage the site’s cluster assignment for performance and reliability.",
+    "clusterAdminButtonText": "Update Clusters",
+    "clusterContentHeaderTitle": "Clusters",
+    "clusterDesignationsSelectedText": "Selected",
+    "clusterFormHeaderTitle": "Update Clusters",
+    "clusterFormSubTitle": "Updating the cluster may affect data flow and system behavior. Re-syncing is required to ensure search results function correctly.",
+    "clusterFormUpdateButtonText": "Update Clusters",
+    "clusterFormCancelButtonText": "Discard"
+}

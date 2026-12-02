@@ -1,0 +1,22 @@
+{
+    "pageTitle": "Supplemental Feed | Athos Console",
+    "pageDescription": "Supplemental Feed | Athos Console",
+    "pageHeader": "Supplemental Feed",
+    "pageSubHeader": "Add additional data attributes through a supplemental feed.",
+    "createFormProductFilterTypeLabel-input": "Input",
+    "createFormProductFilterTypeLabel-output": "Output",
+    "supplementaryProductFilterTitle": "Edit Product Filter",
+    "supplementaryProductFilterDescription": "Additional scopes required to leverage all of our features based on the latest versions of Shopify's API have been granted.",
+    "supplementaryProductFilterFormDiscardChangesButtonLabel": "Discard",
+    "supplementaryProductFilterFormSaveChangesButtonLabel": "Save",
+    "supplementaryProductFilterFormActionSnackbarMessage": "You have unsaved changes.",
+    "errorProductFilterNotFound": "Supplemental feed not found.",
+    "createFormProductFilterClassTitle": "Class",
+    "createFormProductFilterTypeTitle": "Type",
+    "createFormProductFilterOrderTitle": "Order",
+    "createFormFilterScriptTitle": "Script",
+    "discardChangesDialogConfirmationText": "Are you sure you want to discard this Supplemental Feed? The Supplemental Feed will be discarded, and this action cannot be undone.",
+    "discardChangesDialogTitle": "Discard Supplemental Feed",
+    "discardChangesDialogAgreeButtonText": "Discard Changes",
+    "discardChangesDialogDisagreeButtonText": "Cancel"
+}

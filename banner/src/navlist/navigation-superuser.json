@@ -1,0 +1,461 @@
+{
+    "dashboard": {
+        "name": "dashboard",
+        "path": "/",
+        "icon": "Home",
+        "tooltip": true
+    },
+    "analytics": {
+        "name": "analytics",
+        "icon": "BarChart",
+        "children": [
+            {
+                "type": "section",
+                "name": "searchReports",
+                "path": "/search-reports",
+                "children": [
+                    {
+                        "name": "autoCompleteReport",
+                        "path": "/auto-complete",
+                        "icon": "AutoModeOutlined"
+                    },
+                    {
+                        "name": "searchReport",
+                        "path": "/searches",
+                        "icon": "Search"
+                    },
+                    {
+                        "name": "zeroResultSearchReport",
+                        "path": "/zero-result-searches",
+                        "icon": "SearchOff"
+                    },
+                    {
+                        "name": "filtersReport",
+                        "path": "/filters",
+                        "icon": "FilterAltOutlined"
+                    },
+                    {
+                        "name": "spellCorrectionReport",
+                        "path": "/spell-correction",
+                        "icon": "Spellcheck"
+                    },
+                    {
+                        "name": "ProductInsightsReport",
+                        "path": "/product-insights",
+                        "disableMenu": false,
+                        "icon": "Widgets"
+                    },
+                    {
+                        "name": "conversationalAssistantReport",
+                        "path": "/conversational-assistant",
+                        "featurePermissions": "conversational-search-enabled",
+                        "icon": "QuestionAnswerOutlined"
+                    }
+                ]
+            },
+            {
+                "type": "section",
+                "name": "merchandisingReports",
+                "path": "/merchandising-reports",
+                "children": [
+                    {
+                        "name": "categoryReport",
+                        "path": "/category",
+                        "icon": "Category"
+                    },
+                    {
+                        "name": "campaignsReport",
+                        "path": "/campaigns",
+                        "icon": "ShoppingCartOutlined"
+                    },
+                    {
+                        "name": "experimentsReport",
+                        "path": "/experiments",
+                        "icon": "ScienceOutlined"
+                    }
+                ]
+            },
+            {
+                "type": "section",
+                "name": "personalizationReports",
+                "path": "/personalization-reports",
+                "children": [
+                    {
+                        "name": "productRecommendationsReport",
+                        "path": "/product-recommendations",
+                        "icon": "GroupWork"
+                    },
+                    {
+                        "name": "emailRecsReport",
+                        "path": "/email-recommendations",
+                        "icon": "MailOutlined"
+                    },
+                    {
+                        "name": "smsRecsReport",
+                        "path": "/sms-recommendations",
+                        "icon": "PhoneOutlined"
+                    },
+                    {
+                        "name": "bundleRecommendationReport",
+                        "path": "/bundle-recommendations",
+                        "icon": "AnimationOutlined",
+                        "featurePermissions": "bundle-recommendations"
+                    }
+                ]
+            },
+            {
+                "type": "section",
+                "name": "externalReport",
+                "path": "/insights-reports",
+                "children": [
+                    {
+                        "name": "googleAnalyticsInsightsReports",
+                        "path": "/google-analytics-insights",
+                        "icon": "Google"
+                    }
+                ]
+            },
+            {
+                "type": "section",
+                "name": "supportReports",
+                "path": "/support-reports",
+                "children": [
+                    {
+                        "name": "beaconDataQualityReport",
+                        "path": "/beacon-data-quality",
+                        "isAdminOnly": true,
+                        "icon": "DataUsage"
+                    },
+                    {
+                        "name": "beaconDataQualityCustomerReport",
+                        "path": "/beacon-data-quality-customer-report",
+                        "icon": "DataUsage"
+                    }
+                ]
+            }
+        ]
+    },
+    "personalization": {
+        "name": "personalization",
+        "icon": "Personalization",
+        "disableMenu": false,
+        "featurePermissions": "personalization-generator",
+        "showMarketingIcon": true,
+        "children": [
+            {
+                "type": "section",
+                "name": "onSite",
+                "path": "/on-site",
+                "children": [
+                    {
+                        "name": "recommendationProfiles",
+                        "path": "/recommendation-profiles",
+                        "disableMenu": false,
+                        "icon": "AccountCircleOutlined",
+                        "featurePermissions": "personalized-recommendations",
+                        "showMarketingIcon": true
+                    },
+                    {
+                        "name": "bundleProfiles",
+                        "path": "/bundle-profiles",
+                        "disableMenu": false,
+                        "icon": "AnimationOutlined",
+                        "featurePermissions": "bundle-recommendations",
+                        "showMarketingIcon": true
+                    },
+                    {
+                        "name": "searchAndCategory",
+                        "path": "/search-category",
+                        "icon": "ManageSearchOutlined",
+                        "featurePermissions": "personalized-search",
+                        "showMarketingIcon": true
+                    }
+                ]
+            },
+            {
+                "type": "section",
+                "name": "offSite",
+                "path": "/off-site",
+                "children": [
+                    {
+                        "name": "marketingAutomation",
+                        "path": "/recommendation-profiles?tab=messaging-recommendations",
+                        "disableMenu": false,
+                        "icon": "CampaignOutlined",
+                        "featurePermissions": "email-recommendations,personalized-segments",
+                        "showMarketingIcon": true
+                    }
+                ]
+            },
+            {
+                "type": "section",
+                "name": "personalizationSettings",
+                "path": "/personalization-settings",
+                "children": [
+                    {
+                        "name": "rulesAndSettings",
+                        "path": "/rules-settings?tab=system-status",
+                        "disableMenu": false,
+                        "icon": "RuleOutlined",
+                        "featurePermissions": "personalization-generator",
+                        "showMarketingIcon": true
+                    }
+                ]
+            }
+        ]
+    },
+    "merchandising": {
+        "name": "merchandising",
+        "disableMenu": false,
+        "icon": "LocalMallOutlined",
+        "children": [
+            {
+                "type": "section",
+                "name": "visualPromotions",
+                "path": "/visual-promotions",
+                "children": [
+                    {
+                        "name": "badges",
+                        "path": "/badges?tab=left-position",
+                        "disableMenu": false,
+                        "icon": "ViewAgendaOutlined",
+                        "featurePermissions": "customer-configured-badges",
+                        "showMarketingIcon": true
+                    },
+                    {
+                        "name": "banners",
+                        "path": "/banners",
+                        "disableMenu": false,
+                        "icon": "ViewDayOutlined"
+                    },
+                    {
+                        "name": "assets",
+                        "path": "/assets",
+                        "disableMenu": false,
+                        "icon": "PermMediaOutlined"
+                    }
+                ]
+            },
+            {
+                "type": "section",
+                "name": "visualMerchandising",
+                "path": "/visual-merchandising",
+                "children": [
+                    {
+                        "name": "campaigns",
+                        "path": "/campaigns?tab=targeted-campaigns",
+                        "disableMenu": false,
+                        "icon": "LocalMallOutlined"
+                    }
+                ]
+            }
+        ]
+    },
+    "searchPreview": {
+        "name": "previewAndRefine",
+        "icon": "StorefrontOutlined",
+        "children": [
+            {
+                "type": "section",
+                "name": "previewMode",
+                "path": "/preview",
+                "children": [
+                    {
+                        "name": "searchPreview",
+                        "path": "/search-preview?siteId=__site__Id",
+                        "icon": "PageviewOutlined",
+                        "target": "_blank",
+                        "showLinkIcon": true,
+                        "description": "searchPreviewDescription"
+                    }
+                ]
+            }
+        ]
+    },
+    "siteCustomizations": {
+        "name": "siteCustomizations",
+        "icon": "SearchOutlined",
+        "children": [
+            {
+                "type": "section",
+                "name": "searchOptimizations",
+                "path": "/search-optimizations",
+                "children": [
+                    {
+                        "name": "synonyms",
+                        "path": "/synonyms?tab=grouped",
+                        "icon": "SyncAlt"
+                    },
+                    {
+                        "name": "redirects",
+                        "path": "/redirects",
+                        "icon": "AltRoute"
+                    },
+                    {
+                        "name": "queryReplacement",
+                        "path": "/query-replacement",
+                        "icon": "Sync"
+                    },
+                    {
+                        "name": "exactMatch",
+                        "path": "/exact-match",
+                        "icon": "CopyAll"
+                    },
+                    {
+                        "name": "ignoreTerms",
+                        "path": "/ignore-terms",
+                        "icon": "Block"
+                    },
+                    {
+                        "name": "spellCorrectionBlocklist",
+                        "path": "/spell-correction-blocklist",
+                        "icon": "ChecklistRtl"
+                    },
+                    {
+                        "name": "nlp",
+                        "path": "/nlp-product-discovery",
+                        "icon": "NavigationSparkleSecondaryMain",
+                        "featurePermissions": "nlp-summarization-enabled",
+                        "showMarketingIcon": true
+                    },
+                    {
+                        "name": "conversationalSearch",
+                        "path": "/conversational-search?tab=overview",
+                        "icon": "QuestionAnswerOutlined",
+                        "featurePermissions": "conversational-search-enabled",
+                        "showMarketingIcon": true
+                    },
+                    {
+                        "name": "hybridSearch",
+                        "path": "/hybrid-search?tab=overview",
+                        "icon": "SearchOutlined",
+                        "featurePermissions": "hybrid-search-enabled",
+                        "showMarketingIcon": true
+                    },
+                    {
+                        "name": "advancedSettings",
+                        "path": "/advanced-settings?tab=general-settings",
+                        "disableMenu": false,
+                        "isAdminOnly": true,
+                        "icon": "SettingsInputAntenna"
+                    },
+                    {
+                        "name": "backgroundConfigurations",
+                        "path": "/background-configurations?tab=background-filters",
+                        "disableMenu": false,
+                        "isAdminOnly": true,
+                        "icon": "SettingsOutlined"
+                    },
+                    {
+                        "name": "autoComplete",
+                        "path": "/auto-complete",
+                        "icon": "AutoModeOutlined"
+                    }
+                ]
+            },
+            {
+                "type": "section",
+                "name": "displaySettings",
+                "path": "/display-settings",
+                "children": [
+                    {
+                        "name": "filtering",
+                        "path": "/filtering?tab=pinned",
+                        "icon": "FilterList"
+                    },
+                    {
+                        "name": "sorting",
+                        "path": "/sorting",
+                        "icon": "SortByAlpha"
+                    }
+                ]
+            }
+        ]
+    },
+    "dataConfiguration": {
+        "name": "data",
+        "icon": "HubOutlined",
+        "disableMenu": false,
+        "children": [
+            {
+                "type": "section",
+                "name": "dataConnectors",
+                "path": "/data-connectors",
+                "children": [
+                    {
+                        "name": "dataSources",
+                        "path": "/data-sources",
+                        "disableMenu": false,
+                        "icon": "DynamicFeedOutlined"
+                    },
+                    {
+                        "name": "externalAuthorizations",
+                        "path": "/external-authorizations",
+                        "disableMenu": false,
+                        "icon": "LinkOutlined"
+                    }
+                ]
+            },
+            {
+                "type": "section",
+                "name": "dataConfigurations",
+                "path": "/data-configurations",
+                "children": [
+                    {
+                        "name": "fieldSettings",
+                        "path": "/field-settings",
+                        "icon": "Dashboard"
+                    },
+                    {
+                        "name": "coreMappings",
+                        "path": "/core-mappings?tab=standard-mappings",
+                        "icon": "SwapCalls"
+                    },
+                    {
+                        "name": "dataTransformations",
+                        "path": "/data-transformations?tab=record",
+                        "icon": "FilterList"
+                    }
+                ]
+            }
+        ]
+    },
+    "settings": {
+        "name": "settings",
+        "icon": "Settings",
+        "children": [
+            {
+                "type": "section",
+                "name": "siteManagement",
+                "path": "/site-management",
+                "children": [
+                    {
+                        "name": "siteInformation",
+                        "path": "/site-information?tab=site-info",
+                        "isAdminOnly": true,
+                        "icon": "LanguageOutlined"
+                    },
+                    {
+                        "name": "manageFeatures",
+                        "path": "/manage-features",
+                        "isAdminOnly": true,
+                        "icon": "SettingsOutlined"
+                    },
+                    {
+                        "name": "siteAnduserManagement",
+                        "path": "/site-user-management",
+                        "disableMenu": true,
+                        "isAdminOnly": true,
+                        "icon": "PersonOutlined"
+                    },
+                    {
+                        "name": "copySite",
+                        "path": "/copy-site",
+                        "isAdminOnly": true,
+                        "icon": "LibraryBooksOutlined"
+                    }
+                ]
+            }
+        ]
+    }
+}
