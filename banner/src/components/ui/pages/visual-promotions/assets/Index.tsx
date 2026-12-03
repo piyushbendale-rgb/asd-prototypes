@@ -17,7 +17,7 @@ import SearchField from '@/components/ui/pages/visual-promotions/banners/SearchF
 import AssetDialog from '@/components/ui/pages/visual-promotions/assets/AssetDialog';
 import AssetsList from '@/components/ui/pages/visual-promotions/assets/AssetsList';
 import { Box as EmptyText } from '@/components/ui/pages/visual-promotions/banners/styles/EmptyList.style';
-import { PageToolbar, StatusFilterBox } from '@/components/ui/pages/visual-promotions/banners/styles/PageContent.style';
+import { ListCanvas, PageToolbar, StatusFilterBox, TableCard } from '@/components/ui/pages/visual-promotions/banners/styles/PageContent.style';
 
 type TypeFilter = 'all' | AssetType;
 
@@ -60,41 +60,42 @@ const Assets: React.FC<{}> = () => {
                 <PageHeader actions={addButton('contained', 'addbutton')} />
                 <PageContentLayout>
                     <PageSkeleton loading={isLoading} type={skeletonType.ADMIN_TABLE_SKELETON}>
-                        <>
+                        <ListCanvas>
                             {assets.length > 0 && (
-                                <PageToolbar>
-                                    <SearchField value={query} placeholder={t.searchPlaceholder} onChange={setQuery} />
-                                    <StatusFilterBox>
-                                        <StandardSelect
-                                            fullWidth
-                                            size='small'
-                                            variant='outlined'
-                                            value={type}
-                                            inputProps={{ 'aria-label': t.typeFilterLabel }}
-                                            onChange={(event) => setType(event.target.value as TypeFilter)}
-                                            data-automationtestid='asset-type-filter'
-                                        >
-                                            <MenuItem value='all'>{t.typeFilterAll}</MenuItem>
-                                            {ASSET_TYPES.map((option) => (
-                                                <MenuItem key={option} value={option}>{t[`type-${option}`]}</MenuItem>
-                                            ))}
-                                        </StandardSelect>
-                                    </StatusFilterBox>
-                                </PageToolbar>
+                                <TableCard>
+                                    <PageToolbar>
+                                        <SearchField value={query} placeholder={t.searchPlaceholder} onChange={setQuery} />
+                                        <StatusFilterBox>
+                                            <StandardSelect
+                                                fullWidth
+                                                size='small'
+                                                variant='outlined'
+                                                value={type}
+                                                inputProps={{ 'aria-label': t.typeFilterLabel }}
+                                                onChange={(event) => setType(event.target.value as TypeFilter)}
+                                                data-automationtestid='asset-type-filter'
+                                            >
+                                                <MenuItem value='all'>{t.typeFilterAll}</MenuItem>
+                                                {ASSET_TYPES.map((option) => (
+                                                    <MenuItem key={option} value={option}>{t[`type-${option}`]}</MenuItem>
+                                                ))}
+                                            </StandardSelect>
+                                        </StatusFilterBox>
+                                    </PageToolbar>
+                                    <AssetsList query={query} type={type === 'all' ? null : type} onEdit={openDialog} />
+                                </TableCard>
                             )}
-                            {assets.length > 0
-                                ? <AssetsList query={query} type={type === 'all' ? null : type} onEdit={openDialog} />
-                                : (
-                                    <EmptyListBox>
-                                        <Icons.PermMediaOutlined />
-                                        <EmptyText>
-                                            <Typography>{t.emptyListTitle}</Typography>
-                                            <Typography>{t.emptyListSubtitle}</Typography>
-                                        </EmptyText>
-                                        {addButton('outlined', 'emptylistbox-addbutton')}
-                                    </EmptyListBox>
-                                )}
-                        </>
+                            {assets.length === 0 && (
+                                <EmptyListBox>
+                                    <Icons.PermMediaOutlined />
+                                    <EmptyText>
+                                        <Typography>{t.emptyListTitle}</Typography>
+                                        <Typography>{t.emptyListSubtitle}</Typography>
+                                    </EmptyText>
+                                    {addButton('outlined', 'emptylistbox-addbutton')}
+                                </EmptyListBox>
+                            )}
+                        </ListCanvas>
                     </PageSkeleton>
                 </PageContentLayout>
             </Grid>

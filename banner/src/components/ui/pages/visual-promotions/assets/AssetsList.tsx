@@ -47,7 +47,8 @@ const AssetsList: React.FC<
         const { translations } = useTranslation();
         const t = translations.assets!;
         const { assets, tableState } = useAppSelector((state: RootState) => state.assetsState);
-        const getColumnSize = useColumnSize(tableLayout.OPTION_CELL_WIDTH);
+        // In a white card, like the Banners table: 16px padding and a 1px border each side.
+        const getColumnSize = useColumnSize(tableLayout.OPTION_CELL_WIDTH + 34);
         // Memoized: the console table treats a new data array as new data and re-renders forever.
         const visible = useMemo(
             () => assets.filter((asset: Asset) => matchesQuery(asset, query) && (!type || asset.type === type)),

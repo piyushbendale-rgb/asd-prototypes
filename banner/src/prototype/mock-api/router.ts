@@ -67,6 +67,17 @@ const saveBanner = (id: number, data: SaveBanner, existing?: Banner): Banner => 
     };
 };
 
+// One banner per placement in a campaign (inline banners excepted: each sits at its own position in the results).
+// Saving a banner into a campaign's placement takes whichever other banner was there out of that campaign: the
+// editor asked first (Replace).
+const takeOverPlacements = (saved: Banner) => {
+    fx.banners.forEach((other) => {
+        if (other.id === saved.id) return;
+        other.campaigns = other.campaigns.filter((c) => c.placement === 'inline'
+            || !saved.campaigns.some((mine) => mine.id === c.id && mine.placement === c.placement));
+    });
+};
+
 const routes: Array<{ method: Method; pattern: RegExp; handler: Handler }> = [
     { method: 'GET', pattern: /\/api\/translations\/([^/]+)$/, handler: (m) => getFlattenedTranslations(m[1]) },
     { method: 'GET', pattern: /v1\/core\/users\/[^/]+$/, handler: () => fx.user },
@@ -79,12 +90,27 @@ const routes: Array<{ method: Method; pattern: RegExp; handler: Handler }> = [
     { method: 'GET', pattern: /v1\/core\/sites\/[^/]+\/secrets\/[^/]+$/, handler: () => ({ value: 'proto' }) },
     { method: 'GET', pattern: /v1\/core\/tmp\/user\/notifications$/, handler: () => fx.notifications },
 
-    // Campaigns, for the banner editor's Attach to Campaign picker (only id and title are read).
+    // Campaigns, for the banner editor's Campaigns step (id, title, triggerType, enabled, startAt, endAt, and the
+    // banners in `contents`: id, title, placement). Fails with the banner requests tweak.
     {
         method: 'GET', pattern: /v1\/core\/sites\/[^/]+\/merchandisingCampaigns$/,
-        handler: () => ({
-            merchandisingCampaigns: Object.entries(fx.campaignTitles).map(([id, title]) => ({ id: Number(id), title })),
-            nextPageToken: null,
+        handler: bannerRoute(() => {
+            const banners = bannerList();
+            return {
+                merchandisingCampaigns: fx.campaignSeeds.map((seed) => ({
+                    ...seed,
+                    title: fx.campaignTitles[seed.id],
+                    contents: banners.flatMap((b) => b.campaigns
+                        .filter((c) => c.id === seed.id)
+                        .map((c) => ({
+                            id: b.id, title: b.name, placement: c.placement,
+                            // Inline: its start position (the console's config.inlineIndex) and, prototype only,
+                            // the tiles it covers, so the editor can show which positions are free.
+                            ...(c.placement === 'inline' ? { config: { inlineIndex: c.position ?? 1, inlineSize: b.inlineSize } } : {}),
+                        }))),
+                })),
+                nextPageToken: null,
+            };
         }),
     },
     // Asset library (Visual Promotions > Assets). Fails with the banner requests tweak.
@@ -137,6 +163,7 @@ const routes: Array<{ method: Method; pattern: RegExp; handler: Handler }> = [
         handler: bannerRoute((_m, _p, data) => {
             const banner = saveBanner(fx.bannerIds.next++, data as SaveBanner);
             fx.banners.unshift(banner);
+            takeOverPlacements(banner);
             return banner;
         })
     },
@@ -146,6 +173,7 @@ const routes: Array<{ method: Method; pattern: RegExp; handler: Handler }> = [
             const index = fx.banners.findIndex((b) => b.id === Number(m[1]));
             if (index === -1) return NOT_FOUND;
             fx.banners[index] = saveBanner(Number(m[1]), data as SaveBanner, fx.banners[index]);
+            takeOverPlacements(fx.banners[index]);
             return fx.banners[index];
         })
     },

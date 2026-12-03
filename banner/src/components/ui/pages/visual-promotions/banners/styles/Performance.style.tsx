@@ -1,3 +1,4 @@
+import { segmentedButtons } from '@/components/ui/pages/visual-promotions/banners/styles/Segmented.style';
 import theme from '@/components/theme';
 import { styled } from '@mui/material';
 import Box from '@/components/ui/common/elements/layout/Box';
@@ -97,14 +98,7 @@ export const SummaryTitle = styled('h2')({
     color: theme.palette.primary.main,
 });
 
-export const SummaryHint = styled(Box)({
-    marginLeft: 'auto',
-    fontSize: '13px',
-    lineHeight: '20px',
-    color: theme.palette.athos.custom02,
-});
-
-// Four numbers in a row, sharing one border; each one sorts the table by itself.
+// Four numbers in a row, sharing one border.
 export const TileGrid = styled(Box)({
     border,
     display: 'grid',
@@ -113,51 +107,23 @@ export const TileGrid = styled(Box)({
     gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
 });
 
-export const Tile = styled('button',
-    {
-        shouldForwardProp: (prop) => prop !== 'selected'
-    }
-)<
-    {
-        selected: boolean
-    }
->(
-    (
-        {
-            selected
-        }
-    ) => (
-        {
-            border: 0,
-            minWidth: 0,
-            gap: '2px',
-            display: 'flex',
-            cursor: 'pointer',
-            font: 'inherit',
-            textAlign: 'left',
-            padding: '12px 16px 10px',
-            flexDirection: 'column',
-            color: theme.palette.primary.main,
-            borderRight: border,
-            // The tile the table is sorted by: tinted, with a rule along its foot.
-            boxShadow: selected ? `inset 0 -2px 0 ${theme.palette.athos.custom03}` : 'none',
-            backgroundColor: selected ? theme.palette.athos.custom04 : theme.palette.primary.contrastText,
-            '&:last-of-type': {
-                borderRight: 0,
-            },
-            '&:hover': {
-                backgroundColor: theme.palette.athos.custom04,
-            },
-            '&:focus-visible': {
-                outline: `2px solid ${theme.palette.athos.custom03}`,
-                outlineOffset: '-2px',
-            },
-            '& > svg': {
-                marginTop: '8px',
-            },
-        }
-    )
-);
+// One number for every banner together: label, value, change, a line per day. Read-only.
+export const Tile = styled(Box)({
+    minWidth: 0,
+    gap: '2px',
+    display: 'flex',
+    padding: '12px 16px 10px',
+    flexDirection: 'column',
+    color: theme.palette.primary.main,
+    borderRight: border,
+    backgroundColor: theme.palette.primary.contrastText,
+    '&:last-of-type': {
+        borderRight: 0,
+    },
+    '& > svg': {
+        marginTop: '8px',
+    },
+});
 
 export const TileLabel = styled('span')({
     fontSize: '13px',
@@ -187,8 +153,10 @@ export const ExpandRow = styled(Box)({
     justifyContent: 'center',
     marginTop: '8px',
     marginBottom: '-8px',
+    // Clickable, so in the action colour.
     '& button': {
         textTransform: 'none',
+        color: theme.palette.athos.custom03,
     },
 });
 
@@ -330,20 +298,23 @@ export const CampaignTable = styled('table')({
 // ---- List toolbar ----------------------------------------------------------------------------------------------
 
 // Setup / Performance: which columns the table shows. The chosen one is filled, as a console contained button.
+// Setup / Performance, at the far right of the toolbar, in the banner pages' tab style.
 export const ViewToggle = styled(Box)({
     flexShrink: 0,
-    '& .MuiButton-root': {
-        height: '40px',
-        padding: '0 16px',
-        whiteSpace: 'nowrap',
-    },
-    '& .MuiButton-outlined + .MuiButton-root, & .MuiButton-contained + .MuiButton-root': {
-        marginLeft: 0,
-    },
+    marginLeft: 'auto',
+    ...segmentedButtons(40),
 });
 
-export const BannerCount = styled(Box)({
+// The summary's period: its dates, then 7 / 30 / 90 days as tabs.
+export const PeriodTabs = styled(Box)({
+    gap: '12px',
+    display: 'flex',
     marginLeft: 'auto',
+    alignItems: 'center',
+    ...segmentedButtons(32),
+});
+
+export const PeriodDates = styled('span')({
     fontSize: '13px',
     whiteSpace: 'nowrap',
     color: theme.palette.athos.custom02,

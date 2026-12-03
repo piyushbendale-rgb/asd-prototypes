@@ -30,10 +30,17 @@ export type BannerInlineSize = {
 
 export const DEFAULT_INLINE_SIZE: BannerInlineSize = { columns: 1, rows: 1 };
 
+// The desktop results grid is four product tiles wide. An Inline banner starts at a product position (1 = the first
+// tile, counted left to right, row by row) and must fit in the row: a 2-column banner can start in columns 1-3.
+export const RESULTS_GRID_COLUMNS = 4;
+
 export type BannerCampaignUsage = {
     id: number;
     title: string;
     placement: BannerPlacement;
+    // Inline only: the product position the banner starts at in this campaign's results (the console's
+    // Content.config.inlineIndex, 1-based).
+    position?: number;
 };
 
 export type Banner = {

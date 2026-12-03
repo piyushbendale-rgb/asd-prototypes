@@ -143,8 +143,81 @@ removed.
     A banner with no numbers says why across the number columns ("Starts Dec 10, 2026. No data yet", "Not in any
     campaign, so shoppers don't see it", "Turned off…", "Draft…"). A totals row ("Total, 9 banners") sums the banners
     in the table.
-- No per-banner drawer: the row menu is back to Edit, Preview, Duplicate, Delete.
+- No per-banner drawer: the row menu is back to Edit, Preview, Delete (Duplicate was removed on 2026-12-03 at the reviewer's request).
 
 What was not taken from the reference: its look (fonts, colours, segmented period buttons, dot status, pencil edit
 button). The console's chips, buttons, labelled dropdown and ⋯ menu stay. Its "Views" / "Click rate" names stay
 Impressions / CTR, as everywhere else in the console. Placements stay out of the list (decided Dec 1).
+
+**Banner editor, Campaigns step (2026-12-03).** Asked for: "show the table of campaign and toggle to use the banner
+for the campaign. campaign can be two type global and local", then "give more width to the section" and "what happens
+if there is already banner for this position".
+
+- **Wider on this step:** the builder column is 488px on Details and Content, and up to 800px (60% of the page) on
+  Campaigns. The preview keeps the rest.
+- **Table:** Use (a switch), Campaign, Type, **In Primary now** (named after the banner's placement), Status. Turning a
+  switch on shows the banner in that campaign, in the placement chosen under Where It Fits; it is saved with the
+  banner, like the rest of the form. The Attach to Campaign dialog and the remove buttons are gone.
+- **Global / Local:** Global is what the console's Campaigns page calls Default Campaigns (`triggerType: 'global'`,
+  the whole site). Local is every targeted campaign (search, category / filter, landing page).
+- **Toolbar:** one row with the search on the left and the **All / Global / Local** button group (with counts) on
+  the right. Choosing Global or Local adds one line saying what that type is. No "Used in N" count (reviewer).
+- **Already a banner there (decided: replace, with a confirm).** A campaign shows one banner per placement (inline
+  excepted: each inline banner has its own position). The In Primary now cell always shows the banner already there
+  as a warning (warning icon and deep orange text), or "Empty". Turning the switch on there asks "Replace Black Friday
+  Early Access?" ("Landing page: Black Friday shows one banner in Primary. When you save, this banner takes the place
+  of Black Friday Early Access there. Black Friday Early Access itself isn't changed."). After Replace the cell reads
+  "Replaces Black Friday Early Access"; switching off undoes it. On save the fake backend takes the other banner out
+  of that campaign. The console's campaign editor today stacks every banner in a placement, so this rule is new
+  backend behaviour.
+- Global campaigns are listed first, then by name; rows don't move when a switch changes. With no placement chosen the
+  switches are off-limits. Loading shows skeleton rows; a failed load shows "Couldn't load the campaigns." with Try
+  again (the "Banner requests fail" tweak).
+
+**List polish (2026-12-03, reviewer).**
+
+- **Grey stripes:** every second table row is grey, not pale blue: blue is the action colour. Changed in the theme's
+  table override, so Banners and Assets both follow.
+- **Toolbar:** the Setup / Performance toggle sits at the far right; the "9 banners" count is gone. The toggle and the
+  Campaigns step filter are quiet segmented controls (grey outline and text, the chosen one tinted grey-blue), so
+  Add New Banner / Save Banner stay the only filled blue buttons.
+- **Banner column:** under the name, the type and the placement it fits ("Image · Primary"). The phone mark is gone
+  (whether a banner has a mobile version is in the editor and the performance breakdown).
+- **Schedule:** one line ("11/27/2026 - 12/27/2026"); the column is wider and the Banner column narrower.
+
+**Cards, tabs and period (2026-12-03, reviewer).**
+
+- **Grey canvas, white cards:** under the page header the Banners page is grey (the editor preview's grey,
+  `greyColor.light4`). The Performance summary is one white card; the toolbar and table are a second white card. The
+  cards separate the summary, the table and the header.
+- **One tab style** (`styles/Segmented.style.ts`) for Setup / Performance, 7 / 30 / 90 days, All / Global / Local and
+  the preview's desktop / mobile switch: grey outline and text, the chosen one filled in the dark text colour
+  (`primary.main`). Not the action blue, so Add New Banner / Save Banner stay the page's one primary action. (Replaces
+  the pale tint from earlier today, which read as faded, and the black device switch.)
+- **Period as tabs:** "7 days · 30 days · 90 days" at the right of the summary header, with the dates beside them
+  ("Nov 4 – Dec 3"). No "Performance period" label (still the group's accessible name).
+- **"Show placements, devices and campaigns"** is in the action blue: it's clickable.
+
+**Final pass (2026-12-03, reviewer).**
+
+- The summary's hint ("All banners, in every campaign. Select a number to sort the table by it.") is gone, and so is
+  sorting from the summary: the four numbers are read-only. Sort with the table's own column headers.
+- 24px between the page header and the first card, the same as the sides (the limit warning only takes space when
+  it shows).
+- The Assets page has the same layout: grey canvas under the header, the toolbar and table in a white card.
+
+**Inline banners: a position per campaign (2026-12-03, reviewer).** "When I select the banner type inline, it is very
+important to have a position ... it is 2 by 2 ... a 4 grid. The available values are 1, 2 and 3, but you can't start
+at 4."
+
+- Turning a campaign on for an Inline banner opens **Choose a position in <campaign>**: the first 12 product
+  positions as a 4-column grid (the desktop results grid). A start is offered only where the banner fits in the row
+  (a 2-column banner: columns 1-3, so not 4, 8 or 12) and doesn't cover another inline banner of that campaign
+  (shown grey, named on hover). Selecting a start fills the tiles the banner covers. The first free position is
+  suggested. Agree reads "Use Position 3". A legend: This banner, Another banner, Doesn't fit.
+- The table's **In Inline now** cell then reads "Position 3" with **Change** (reopens the grid), plus any other
+  inline banners there ("New In: The Linen Edit at 5"), not as a warning: inline banners share a campaign.
+- Saved as `BannerCampaignUsage.position` (the console's `Content.config.inlineIndex`, 1-based). The fake backend
+  sends each inline banner's position and size in the campaign's `contents[].config` (`inlineSize` is prototype-only).
+- Phones have 2 columns; for a banner wider than 2 the dialog says it moves to the nearest row start there.
+- The Campaigns step's card title is semibold (600).

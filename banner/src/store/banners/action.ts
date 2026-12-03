@@ -80,29 +80,6 @@ export const updateBannerAction = (bannerId: number, banner: SaveBanner, success
         }
     };
 
-export const duplicateBannerAction = (banner: Banner): AppThunk =>
-    async (dispatch, getState) => {
-        const { websitesState: { selectedWebsite: { siteId } }, translationState: { translations } } = getState();
-        const { id: _id, campaigns: _campaigns, createdAt: _createdAt, updatedAt: _updatedAt, ...rest } = banner;
-        try {
-            const response = await create(siteId, {
-                ...rest,
-                name: translations.banners!.duplicateNameFormat.replace('__name__', banner.name),
-                // A copy starts as a draft in no campaigns, so it never shows up on the site by surprise.
-                draft: true,
-                enabled: false,
-                campaigns: [],
-            });
-            if (response.status === 200) {
-                dispatch(setTableStateAction(response.data.id));
-                await dispatch(getBannersAction());
-                dispatch(handleSuccessAction({ messages: [translations.banners!.duplicateSnackbarSuccessLabel] }));
-            }
-        } catch (err) {
-            dispatch(handleErrorAction({ error: err as Error, showSnackbar: true }));
-        }
-    };
-
 export const removeBannerAction = (bannerId: number): AppThunk =>
     async (dispatch, getState) => {
         const { websitesState: { selectedWebsite: { siteId } }, translationState: { translations } } = getState();

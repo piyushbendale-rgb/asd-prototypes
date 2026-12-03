@@ -1,4 +1,5 @@
 import theme from '@/components/theme';
+import { segmentedButtons } from '@/components/ui/pages/visual-promotions/banners/styles/Segmented.style';
 import { styled } from '@mui/material';
 import Box from '@/components/ui/common/elements/layout/Box';
 import Typography from '@/components/ui/common/elements/layout/Typography';
@@ -17,12 +18,15 @@ export const Columns = styled(Box)({
     alignItems: 'stretch',
 });
 
-// The current step's card, then Back / Next.
-export const MainColumn = styled(Box)({
+// The current step's card, then Back / Next. wide: the Campaigns step, whose table needs the room more than the
+// preview does (the preview keeps the rest).
+export const MainColumn = styled(Box, {
+    shouldForwardProp: (prop) => prop !== 'wide',
+})<{ wide?: boolean }>(({ wide }) => ({
     minWidth: 0,
-    flex: '0 0 488px',
+    flex: wide ? '0 0 min(800px, 60%)' : '0 0 488px',
     padding: '20px 24px 24px',
-});
+}));
 
 // The preview side: grey from the stepper to the bottom of the page.
 export const SideColumn = styled(Box)({
@@ -39,21 +43,25 @@ export const SidePreview = styled(Box)({
     position: 'sticky',
 });
 
-// Desktop / mobile as two icon buttons joined together, in black so they don't compete with the blue actions.
-// The chosen one is filled.
+// Desktop / mobile as two icon buttons joined together, in the banner pages' tab style: grey outline, the chosen
+// one filled in the dark text colour.
 export const DeviceToggle = styled(Box)({
     display: 'flex',
     overflow: 'hidden',
     borderRadius: '4px',
-    border: `1px solid ${theme.palette.black.main}`,
+    border: `1px solid ${theme.palette.blueGrey.light4}`,
+    background: theme.palette.common.white,
     '& .MuiIconButton-root': {
-        width: '32px',
-        height: '28px',
+        width: '40px',
+        height: '30px',
         borderRadius: 0,
-        color: theme.palette.black.main,
+        color: theme.palette.athos.custom02,
+        '&:hover': {
+            background: theme.palette.athos.custom09,
+        },
         '&.selected, &.selected:hover': {
             color: theme.palette.common.white,
-            background: theme.palette.black.main,
+            background: theme.palette.primary.main,
         },
         svg: {
             width: '18px',
@@ -62,7 +70,7 @@ export const DeviceToggle = styled(Box)({
     },
     // Each IconButton sits in its own box (the console's IconButton wraps it for the tooltip).
     '& > div + div .MuiIconButton-root': {
-        borderLeft: `1px solid ${theme.palette.black.main}`,
+        borderLeft: `1px solid ${theme.palette.blueGrey.light4}`,
     },
 });
 
@@ -79,7 +87,7 @@ export const CardHead = styled(Box)({
 // Same as the CSV section title and subtitle (CSVForm.style Title / SubTitle).
 export const CardTitle = styled(Typography)({
     fontSize: '16px',
-    fontWeight: '500',
+    fontWeight: '600',
     lineHeight: '28px',
     color: theme.palette.athos.main,
 });
@@ -151,49 +159,117 @@ export const StatusOptions = styled(Box)({
     },
 });
 
-// Campaigns: one row per attached campaign, its name then a remove button.
-export const CampaignRow = styled(Box)({
-    gap: '12px',
+// Campaigns: the search on the left and the All / Global / Local filter on the right, on one row, then every campaign
+// with a switch that puts this banner in it.
+export const CampaignsToolbar = styled(Box)({
+    gap: '16px',
     display: 'flex',
-    padding: '8px 0',
-    alignItems: 'flex-start',
-    borderTop: `1px solid ${theme.palette.athos.custom08}`,
-    '&:first-of-type': {
-        borderTop: 'none',
-        paddingTop: 0,
+    flexWrap: 'wrap',
+    marginBottom: '12px',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    '& > :first-of-type': {
+        flex: '0 1 360px',
+        minWidth: '220px',
+    },
+    // Smaller than the theme's 16px input text, so the search reads as a tool, not a field to fill in.
+    '& .MuiInputBase-input': {
+        fontSize: '14px',
+    },
+    '&& .MuiInputBase-root': {
+        height: '36px',
+    },
+    // All / Global / Local, in the banner pages' tab style.
+    '& .MuiButtonGroup-root': segmentedButtons(36),
+});
+
+export const CampaignsTable = styled('table')({
+    width: '100%',
+    borderCollapse: 'collapse',
+    tableLayout: 'fixed',
+    '& th': {
+        fontSize: '12px',
+        fontWeight: 500,
+        lineHeight: '18px',
+        textAlign: 'left',
+        padding: '8px',
+        color: theme.palette.athos.custom02,
+        borderBottom: `1px solid ${theme.palette.athos.custom08}`,
+    },
+    '& td': {
+        fontSize: '14px',
+        lineHeight: '20px',
+        padding: '6px 8px',
+        verticalAlign: 'middle',
+        color: theme.palette.athos.main,
+        borderBottom: `1px solid ${theme.palette.athos.custom08}`,
+    },
+    '& th:first-of-type, & td:first-of-type': {
+        width: '64px',
+        paddingLeft: 0,
+    },
+    '& th:nth-of-type(3), & td:nth-of-type(3)': {
+        width: '72px',
+    },
+    '& th:nth-of-type(4), & td:nth-of-type(4)': {
+        width: '32%',
+        overflowWrap: 'anywhere',
+    },
+    '& th:last-of-type, & td:last-of-type': {
+        width: '104px',
+        paddingRight: 0,
+    },
+    '& tbody tr:hover td': {
+        background: theme.palette.athos.custom04,
     },
 });
 
-export const CampaignName = styled(Typography)({
-    flex: 1,
-    minWidth: 0,
-    fontSize: '14px',
-    lineHeight: '40px',
-    overflow: 'hidden',
-    whiteSpace: 'nowrap',
-    textOverflow: 'ellipsis',
-    color: theme.palette.athos.main,
+export const CampaignTitle = styled('label')({
+    display: 'block',
+    cursor: 'pointer',
+    overflowWrap: 'anywhere',
+});
+
+// The "In <placement>" cell: "Empty", or the banner already there as a warning (icon and warning colour), which
+// becomes "Replaces <banner>" once this banner is switched on there.
+export const PlacementTaken = styled('span', {
+    shouldForwardProp: (prop) => prop !== 'empty',
+})<{ empty?: boolean }>(({ empty }) => ({
+    gap: '6px',
+    display: 'inline-flex',
+    alignItems: 'flex-start',
+    color: empty ? theme.palette.athos.custom02 : theme.palette.deepOrange.dark4,
+    fontWeight: empty ? 400 : 500,
+    '& .MuiSvgIcon-root': {
+        flex: '0 0 auto',
+        fontSize: '18px',
+        marginTop: '1px',
+    },
+}));
+
+// Inline: "Position 3" and a Change button, then the other inline banners in the campaign, one per line.
+export const InlinePosition = styled('span')({
+    gap: '4px',
+    display: 'flex',
+    alignItems: 'center',
+    '& strong': {
+        fontWeight: 500,
+    },
+    '& .MuiButton-root': {
+        minWidth: 0,
+        padding: '0 6px',
+        color: theme.palette.athos.custom03,
+    },
+    '& ~ span': {
+        display: 'block',
+    },
 });
 
 export const CampaignsEmpty = styled(Typography)({
     fontSize: '14px',
     lineHeight: '22px',
+    padding: '16px 0',
     color: theme.palette.athos.custom02,
-});
-
-export const CampaignsFooter = styled(Box)({
-    gap: '12px',
-    display: 'flex',
-    marginTop: '12px',
-    alignItems: 'center',
-});
-
-// The Attach to Campaign dialog's campaign search.
-export const AttachFields = styled(Box)({
-    gap: '16px',
-    width: '100%',
-    display: 'flex',
-    flexDirection: 'column',
 });
 
 export const NotFound = styled(Box)({

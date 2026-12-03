@@ -13,7 +13,7 @@ import ButtonGroup from '@/components/ui/common/elements/input/ButtonGroup';
 import IconButton from '@/components/ui/common/elements/input/Button/IconButton';
 import DataTableHeader from '@/components/ui/common/data-table/DataTableHeader';
 import { Banner, BANNER_PLACEMENTS, BannerPlacement } from '@/models/Banner';
-import { duplicateBannerAction, setTableStateAction } from '@/store/banners/action';
+import { setTableStateAction } from '@/store/banners/action';
 import { RootState, useAppDispatch, useAppSelector, useTranslation } from '@/store';
 import DataTableActionCell from '@/components/ui/common/data-table/DataTableActionCell';
 import MenuAction from '@/components/ui/pages/visual-promotions/banners/MenuAction';
@@ -56,7 +56,7 @@ const PlacementMap: React.FC<{ banner: Banner }> = ({ banner }) => {
 };
 
 // Direction 4, "Table + panel" (disclosure: details on the side). The table keeps search, sort and filters; picking
-// a row opens a panel with the preview, where it fits, which campaigns use it, and Edit / Duplicate.
+// a row opens a panel with the preview, where it fits, which campaigns use it, and Edit.
 const TablePanel: React.FC<{}> = () => {
     const appDispatch = useAppDispatch();
     const { translations } = useTranslation();
@@ -252,9 +252,6 @@ const TablePanel: React.FC<{}> = () => {
                         <p>{dayjs(selected.updatedAt).local().format('MM/DD/YYYY')}</p>
                     </PanelSection>
                     <PanelActions>
-                        <Button variant='outlined' onClick={() => appDispatch(duplicateBannerAction(selected))} data-automationtestid='panel-duplicatebutton'>
-                            {t.panelDuplicateLabel}
-                        </Button>
                         <Button variant='contained' startIcon={<Icons.EditOutlined />} onClick={() => openBanner(selected)} data-automationtestid='panel-editbutton'>
                             {t.panelEditLabel}
                         </Button>
