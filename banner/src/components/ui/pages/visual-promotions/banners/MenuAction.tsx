@@ -3,7 +3,7 @@ import React, { useMemo, useReducer } from 'react';
 import { parseHtmlString } from '@/utils/html';
 import ActionMenu from '@/components/ui/common/action-menu/Index';
 import DeleteDialog from '@/components/ui/common/action-dialog/Index';
-import { duplicateBannerAction, removeBannerAction } from '@/store/banners/action';
+import { removeBannerAction } from '@/store/banners/action';
 import { RootState, useAppDispatch, useAppSelector, useTranslation } from '@/store';
 import useOpenBanner from '@/components/ui/pages/visual-promotions/banners/useOpenBanner';
 import { usedInLabel, withName } from '@/components/ui/pages/visual-promotions/banners/helpers';
@@ -106,14 +106,6 @@ const MenuAction: React.FC<
                                 openBanner(currentBanner, 'preview');
                             },
                             children: t.menuActionPreviewLabel,
-                        },
-                        {
-                            key: 'Duplicate Banner',
-                            onClick: () => {
-                                handleClose();
-                                appDispatch(duplicateBannerAction(currentBanner));
-                            },
-                            children: t.menuActionDuplicateLabel,
                         },
                         {
                             key: 'Delete Banner',

@@ -1,3 +1,5 @@
+// PROTOTYPE: modified from management-console@01ecf895d — even rows striped grey (greyColor.light5) instead of
+// pale blue (athos.custom04): blue is the action colour (reviewer, 2026-12-03).
 import { Theme } from '@mui/material/styles';
 
 const table = {
@@ -46,9 +48,9 @@ const table = {
 					}
 				},
 				'& tr:nth-of-type(even):not([data-pinned="true"]):not(.Mui-TableBodyCell-DetailPanel) > td': {
-					backgroundColor: theme.palette.athos.custom04,
+					backgroundColor: theme.palette.greyColor.light5,
 					'&:after': {
-						backgroundColor: theme.palette.athos.custom04,
+						backgroundColor: theme.palette.greyColor.light5,
 					}
 				},
 				'& .blinking.MuiTableCell-root:not([data-pinned="true"]):not(.Mui-TableBodyCell-DetailPanel)': {

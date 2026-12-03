@@ -155,7 +155,7 @@ const BannerPageForm: React.FC<
                         <>
                             <ScrollToPosition shouldTrigger={errors.length > 0} />
                             <Columns ref={columnsRef} sx={{ minHeight }}>
-                                <MainColumn>
+                                <MainColumn wide={step === 'campaigns'}>
                                     {errors.length !== 0 && <Box sx={{ mb: '16px' }}><ErrorBanner messages={errors} /></Box>}
                                     {step === 'details' && <DetailsSection {...sectionProps} />}
                                     {step === 'content' && <ContentSection {...sectionProps} onDeviceChange={setDevice} />}

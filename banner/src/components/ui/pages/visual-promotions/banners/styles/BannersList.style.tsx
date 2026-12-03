@@ -10,7 +10,7 @@ export const Grid = styled(MuiGrid)({
     margin: 0,
     '& > :first-of-type': {
         width: '100%',
-        padding: '0 24px',
+        padding: 0,
         // The page scrolls, not the table (the console caps tables at the screen height).
         '.MuiTableContainer-root': {
             maxHeight: 'none',
@@ -27,7 +27,6 @@ export const Grid = styled(MuiGrid)({
 // "No banners match" under the toolbar, with the table's side padding.
 export const NoDataWrap = styled(Box)({
     width: '100%',
-    padding: '0 24px',
 });
 
 export const BannerCell = styled(Box)({
@@ -191,15 +190,18 @@ export const StatusChip = styled(Chip,
     )
 );
 
-export const MobileMark = styled(Box)({
+// Where the banner fits (Primary, Secondary …), after its type: a dot, then the placement.
+export const PlacementTag = styled('span')({
     display: 'inline-flex',
-    verticalAlign: 'middle',
-    marginLeft: '4px',
-    svg: {
-        width: '14px',
-        height: '14px',
-        color: theme.palette.athos.custom01,
-    }
+    alignItems: 'center',
+    gap: '6px',
+    '&:before': {
+        content: '""',
+        width: '3px',
+        height: '3px',
+        borderRadius: '50%',
+        background: theme.palette.athos.custom02,
+    },
 });
 
 export const UsedInText = styled('span',
@@ -247,4 +249,9 @@ export const DialogCampaignList = styled('span')({
 // "Always" (no dates) a step lighter than the other schedules; greyColor.dark still passes AA on white.
 export const ScheduleAlways = styled('span')({
     color: theme.palette.greyColor.dark,
+});
+
+// "11/27/2026 - 12/27/2026" stays on one line.
+export const ScheduleText = styled('span')({
+    whiteSpace: 'nowrap',
 });

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { getBannerStatsAction } from '@/store/banners/action';
 import { RootState, useAppDispatch, useAppSelector, useTranslation } from '@/store';
-import { BANNER_STATS_METRICS, BannerStatsMetric, BannerStatsPeriod, BannerStatsSummary, BannerStatsTotals } from '@/models/Banner';
+import { BANNER_STATS_METRICS, BannerStatsPeriod, BannerStatsSummary, BannerStatsTotals } from '@/models/Banner';
 import Icons from '@/components/ui/common/elements/Icons';
 import Box from '@/components/ui/common/elements/layout/Box';
 import NoDataBox from '@/components/ui/common/no-data-box/Index';
@@ -11,7 +11,7 @@ import Sparkline from '@/components/ui/pages/visual-promotions/banners/Sparkline
 import ChangeLabel from '@/components/ui/pages/visual-promotions/banners/ChangeLabel';
 import PeriodFilter from '@/components/ui/pages/visual-promotions/banners/PeriodFilter';
 import { dailySeries, formatCount, formatMetric, formatRate } from '@/components/ui/pages/visual-promotions/banners/helpers';
-import { Bar, BreakdownHead, Breakdowns, CampaignTable, DeviceBar, DeviceLegend, ExpandRow, PlacementRow, SmallNote, SummaryCard, SummaryHeader, SummaryHint, SummaryTitle, Tile, TileChange, TileGrid, TileLabel, TileValue } from '@/components/ui/pages/visual-promotions/banners/styles/Performance.style';
+import { Bar, BreakdownHead, Breakdowns, CampaignTable, DeviceBar, DeviceLegend, ExpandRow, PlacementRow, SmallNote, SummaryCard, SummaryHeader, SummaryTitle, Tile, TileChange, TileGrid, TileLabel, TileValue } from '@/components/ui/pages/visual-promotions/banners/styles/Performance.style';
 
 // Remembered per browser: a viewer's own preference, not shared.
 const EXPANDED_KEY = 'banners-summary-expanded';
@@ -83,9 +83,8 @@ const Breakdown: React.FC<{ summary: BannerStatsSummary }> = ({ summary }) => {
 };
 
 // Above the list: every banner together over the chosen period. Four numbers (impressions, clicks, CTR, revenue),
-// each with its change and a line per day; selecting one sorts the table by it (onSort). Under them, on request,
-// where the numbers came from. sortedBy: the number the table is sorted by, if any (that tile is marked).
-const PerformanceSummary: React.FC<{ sortedBy: BannerStatsMetric | null; onSort: (_metric: BannerStatsMetric) => void }> = ({ sortedBy, onSort }) => {
+// each with its change and a line per day. Under them, on request, where the numbers came from.
+const PerformanceSummary: React.FC<{}> = () => {
     const appDispatch = useAppDispatch();
     const { translations } = useTranslation();
     const t = translations.banners!;
@@ -141,19 +140,11 @@ const PerformanceSummary: React.FC<{ sortedBy: BannerStatsMetric | null; onSort:
         if (summary.impressions === 0) return <NoDataBox text={t.summaryNoneShown} />;
         return (
             <>
-                <TileGrid role='group' aria-label={t.summaryTitle}>
+                <TileGrid>
                     {BANNER_STATS_METRICS.map((metric) => {
                         const value = formatMetric(summary, metric);
                         return (
-                            <Tile
-                                key={metric}
-                                type='button'
-                                selected={sortedBy === metric}
-                                aria-pressed={sortedBy === metric}
-                                aria-label={t.summarySortAriaLabel.replace('__metric__', t[`metric-${metric}`]).replace('__value__', value)}
-                                onClick={() => onSort(metric)}
-                                data-automationtestid={`banner-summary-${metric}`}
-                            >
+                            <Tile key={metric} data-automationtestid={`banner-summary-${metric}`}>
                                 <TileLabel>{t[`metric-${metric}`]}</TileLabel>
                                 <TileValue>{value}</TileValue>
                                 <TileChange>
@@ -185,7 +176,6 @@ const PerformanceSummary: React.FC<{ sortedBy: BannerStatsMetric | null; onSort:
         <SummaryCard component='section' aria-labelledby='banner-summary-title' data-automationtestid='banner-summary'>
             <SummaryHeader>
                 <SummaryTitle id='banner-summary-title'>{t.summaryTitle}</SummaryTitle>
-                <SummaryHint>{t.summaryHint}</SummaryHint>
                 <PeriodFilter
                     value={statsPeriod}
                     onChange={(period: BannerStatsPeriod) => appDispatch(getBannerStatsAction(period))}

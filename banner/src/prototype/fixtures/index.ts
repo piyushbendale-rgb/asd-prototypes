@@ -91,7 +91,33 @@ export const campaignTitles: Record<number, string> = {
     312: 'Men > Shirts',
     313: 'Sale > Last chance',
     314: 'Search: party dresses',
+    315: 'Site-wide default',
+    316: 'Holiday season (site-wide)',
 };
+
+// The campaign list the banner editor's Campaigns step shows. triggerType 'global' is a Default Campaign in the
+// console (runs across the whole site), shown as Global; every other trigger targets searches, categories or landing
+// pages, shown as Local. Dates make the status: Active, Scheduled, Ended or Disabled.
+export type CampaignSeed = { id: number; triggerType: string; enabled: boolean; startAt: string | null; endAt: string | null };
+
+export const campaignSeeds: Array<CampaignSeed> = [
+    { id: 315, triggerType: 'global', enabled: true, startAt: null, endAt: null },
+    { id: 316, triggerType: 'global', enabled: true, startAt: daysFromNow(14), endAt: daysFromNow(40) },
+    { id: 301, triggerType: 'landing-page', enabled: true, startAt: daysFromNow(-30), endAt: daysFromNow(60) },
+    { id: 302, triggerType: 'search', enabled: true, startAt: null, endAt: null },
+    { id: 303, triggerType: 'filter', enabled: true, startAt: null, endAt: null },
+    { id: 304, triggerType: 'landing-page', enabled: true, startAt: daysFromNow(-10), endAt: daysFromNow(2) },
+    { id: 305, triggerType: 'search', enabled: true, startAt: daysFromNow(5), endAt: daysFromNow(30) },
+    { id: 306, triggerType: 'filter', enabled: true, startAt: null, endAt: null },
+    { id: 307, triggerType: 'filter', enabled: true, startAt: null, endAt: null },
+    { id: 308, triggerType: 'search', enabled: false, startAt: null, endAt: null },
+    { id: 309, triggerType: 'filter', enabled: true, startAt: null, endAt: null },
+    { id: 310, triggerType: 'search', enabled: true, startAt: null, endAt: null },
+    { id: 311, triggerType: 'filter', enabled: true, startAt: null, endAt: null },
+    { id: 312, triggerType: 'filter', enabled: true, startAt: null, endAt: null },
+    { id: 313, triggerType: 'filter', enabled: true, startAt: daysFromNow(-60), endAt: daysFromNow(-3) },
+    { id: 314, triggerType: 'search', enabled: true, startAt: daysFromNow(10), endAt: daysFromNow(35) },
+];
 
 const FREE_SHIPPING_HTML = '<div style="background:#283E57;color:#fff;font:600 15px/1.4 Inter,Arial,sans-serif;padding:14px 20px;text-align:center;letter-spacing:.02em">'
     + 'Free shipping on orders over $75 · Free returns within 30 days <a href="/pages/shipping" style="color:#9FD3FF;margin-left:8px">Details</a></div>';
@@ -101,7 +127,7 @@ const SNAPA_CLUB_HTML = '<div style="background:#FBEFE6;color:#5B3A29;font:15px/
     + 'Members get early access to sales and 10% off their first order. '
     + '<a href="/account/register" style="color:#B5532A;font-weight:600">Sign up free</a></div>';
 
-type BannerSeed = Omit<Banner, 'campaigns' | 'draft' | 'inlineSize'> & { draft?: boolean; inlineSize?: Banner['inlineSize']; usedIn: Array<[number, Banner['placements'][0]]> };
+type BannerSeed = Omit<Banner, 'campaigns' | 'draft' | 'inlineSize'> & { draft?: boolean; inlineSize?: Banner['inlineSize']; usedIn: Array<[number, Banner['placements'][0], number?]> };
 
 const seeds: Array<BannerSeed> = [
     {
@@ -116,21 +142,21 @@ const seeds: Array<BannerSeed> = [
         desktop: content({ assetId: 7, type: 'html', html: FREE_SHIPPING_HTML }),
         mobile: null,
         startAt: null, endAt: null, createdAt: daysFromNow(-140), updatedAt: daysFromNow(-31, 11),
-        usedIn: [[301, 'footer'], [303, 'footer'], [305, 'banner'], [306, 'footer'], [307, 'footer']],
+        usedIn: [[315, 'footer'], [305, 'banner'], [306, 'footer'], [307, 'footer']],
     },
     {
         id: 3, name: 'New In: The Linen Edit', enabled: true, placements: ['inline', 'left'], inlineSize: { columns: 2, rows: 1 },
         desktop: content({ assetId: 3, src: `${IMG}/linen-edit-desktop.svg`, href: '/collections/linen', alt: 'The Linen Edit, new linen dresses and shirts', title: 'The Linen Edit' }),
         mobile: content({ assetId: 4, src: `${IMG}/linen-edit-mobile.svg`, href: '/collections/linen', alt: 'The Linen Edit', title: 'The Linen Edit' }),
         startAt: daysFromNow(8), endAt: daysFromNow(45), createdAt: daysFromNow(-3), updatedAt: daysFromNow(-1, 16),
-        usedIn: [[308, 'inline']],
+        usedIn: [[308, 'inline', 5]],
     },
     {
         id: 4, name: 'Black Friday Early Access', enabled: true, placements: ['header'],
         desktop: content({ assetId: 5, src: `${IMG}/black-friday-desktop.svg`, href: '/pages/black-friday', alt: 'Black Friday early access for Snapa Club members', title: 'Black Friday Early Access' }),
         mobile: null,
         startAt: daysFromNow(-9), endAt: daysFromNow(-1, 23), createdAt: daysFromNow(-25), updatedAt: daysFromNow(-9, 8),
-        usedIn: [[304, 'header'], [301, 'banner']],
+        usedIn: [[304, 'header']],
     },
     {
         id: 5, name: 'How we make our knitwear', enabled: true, placements: ['inline'],
@@ -176,7 +202,10 @@ const toBanner = ({ usedIn, draft = false, inlineSize = { columns: 1, rows: 1 },
     draft,
     inlineSize,
     placements: placements.slice(0, 1),
-    campaigns: usedIn.map(([id]) => ({ id, title: campaignTitles[id], placement: placements[0] })),
+    campaigns: usedIn.map(([id, , position]) => ({
+        id, title: campaignTitles[id], placement: placements[0],
+        ...(placements[0] === 'inline' ? { position: position ?? 1 } : {}),
+    })),
 });
 
 // Mutable: create / update / delete really change the list until the page is reloaded.

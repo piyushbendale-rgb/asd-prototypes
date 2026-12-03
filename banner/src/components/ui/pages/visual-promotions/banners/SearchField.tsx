@@ -11,12 +11,14 @@ const SearchField: React.FC<
     {
         value: string;
         placeholder: string;
+        testId?: string;
         onChange: (_value: string) => void;
     }
 > = (
     {
         value,
         placeholder,
+        testId = 'banner-search',
         onChange
     }
 ) => (
@@ -28,7 +30,7 @@ const SearchField: React.FC<
             value={value}
             placeholder={placeholder}
             onChange={(event) => onChange(event.target.value)}
-            inputProps={{ 'aria-label': placeholder, 'data-automationtestid': 'banner-search' }}
+            inputProps={{ 'aria-label': placeholder, 'data-automationtestid': testId }}
             InputProps={{
                 startAdornment: <InputAdornment position='start'><Icons.Search /></InputAdornment>,
                 endAdornment: value

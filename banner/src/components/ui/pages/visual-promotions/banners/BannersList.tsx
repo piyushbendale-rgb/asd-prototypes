@@ -22,7 +22,7 @@ import ChangeLabel from '@/components/ui/pages/visual-promotions/banners/ChangeL
 import BannerThumbnail from '@/components/ui/pages/visual-promotions/banners/BannerThumbnail';
 import useOpenBanner from '@/components/ui/pages/visual-promotions/banners/useOpenBanner';
 import { dailySeries, formatMetric, formatSchedule, formatUpdated, getBannerStatus, matchesQuery, metricValue, noStatsReason, usedInLabel } from '@/components/ui/pages/visual-promotions/banners/helpers';
-import { BannerCell, Grid, MobileMark, NameBlock, NoDataWrap, NameRow, ScheduleAlways, StatusChip, TypeCell, UsedInList, UsedInText } from '@/components/ui/pages/visual-promotions/banners/styles/BannersList.style';
+import { BannerCell, Grid, NameBlock, NoDataWrap, NameRow, PlacementTag, ScheduleAlways, ScheduleText, StatusChip, TypeCell, UsedInList, UsedInText } from '@/components/ui/pages/visual-promotions/banners/styles/BannersList.style';
 import { FooterLabel, NoDataMessage, NoStats, NumberCell, StatusBlock } from '@/components/ui/pages/visual-promotions/banners/styles/Performance.style';
 
 const TYPE_ICONS: Record<BannerContentType, keyof typeof Icons> = {
@@ -45,7 +45,7 @@ const TOGGLE_CELL_WIDTH = 72;
 const SETUP_WIDTHS = {
     enabled: TOGGLE_CELL_WIDTH,
     status: 126,
-    startAt: 160,
+    startAt: 214,
     campaigns: 124,
     updatedAt: 170,
 };
@@ -58,6 +58,8 @@ const PERFORMANCE_WIDTHS = {
     revenue: 124,
 };
 const BANNER_MIN_WIDTH = 220;
+// The table sits in a white card: 16px padding and a 1px border each side.
+const TABLE_CARD_INSET = 34;
 
 // Sortable column ids per view: a sort kept from the other view is dropped.
 const VIEW_COLUMNS: Record<ListView, Array<string>> = {
@@ -110,7 +112,7 @@ const BannersList: React.FC<
         }, [tableState.sorting, view]);
 
         const fixedWidth = sumWidths(isPerformance ? PERFORMANCE_WIDTHS : SETUP_WIDTHS);
-        const bannerWidth = Math.max(BANNER_MIN_WIDTH, getColumnSize(1, fixedWidth));
+        const bannerWidth = Math.max(BANNER_MIN_WIDTH, getColumnSize(1, fixedWidth + TABLE_CARD_INSET));
 
         const handleEnabledChange = async (event: React.ChangeEvent<HTMLInputElement>, banner: Banner) => {
             const { id, createdAt: _createdAt, updatedAt: _updatedAt, ...rest } = banner;
@@ -180,7 +182,7 @@ const BannersList: React.FC<
             maxSize: tableLayout.MAX_CELL_WIDTH,
             sortingFn: 'SortLexicographically',
             enableColumnFilter: false,
-            // Name, then the type (icon + label) and the mobile mark on a second line: Type is no longer a column.
+            // Name, then the type (icon + label) and where it fits (its placement) on a second line.
             Cell: ({ row, renderedCellValue }: { row: MRT_Row<Banner>, renderedCellValue: ReactNode }) => {
                 const TypeIcon = Icons[TYPE_ICONS[row.original.desktop.type]] as React.ElementType;
                 return (
@@ -194,13 +196,11 @@ const BannersList: React.FC<
                             </NameRow>
                             <TypeCell>
                                 <TypeIcon />{t[`type-${row.original.desktop.type}`]}
-                                {row.original.mobile &&
-                                    <Tooltip title={t.listMobileVariantTooltip} placement='top'>
-                                        <MobileMark aria-label={t.listMobileVariantTooltip} tabIndex={0}>
-                                            <Icons.SmartphoneOutlined />
-                                        </MobileMark>
-                                    </Tooltip>
-                                }
+                                {row.original.placements[0] && (
+                                    <PlacementTag data-automationtestid='banner-placement'>
+                                        {t[`placement-${row.original.placements[0]}`]}
+                                    </PlacementTag>
+                                )}
                             </TypeCell>
                         </NameBlock>
                     </BannerCell>
@@ -259,7 +259,7 @@ const BannersList: React.FC<
             Cell: ({ row, renderedCellValue }: { row: MRT_Row<Banner>, renderedCellValue: ReactNode }) => (
                 !row.original.startAt && !row.original.endAt
                     ? <ScheduleAlways>{renderedCellValue}</ScheduleAlways>
-                    : <>{renderedCellValue}</>
+                    : <ScheduleText>{renderedCellValue}</ScheduleText>
             ),
         };
 
